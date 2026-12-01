@@ -300,11 +300,13 @@ const CONFIG = {
   // id: permite enlazar directamente al cartel (ej. mercadillo.html#solidary-talent).
   // ficha: "proyecto" → al pulsar se abre la ficha del proyecto solidario (ver "proyecto").
   // hasta: "AAAA-MM-DD" → muestra "Hasta el …" y, pasada esa fecha, el apartado se cierra solo ("Plazo cerrado").
+  // abre: "AAAA-MM-DDTHH:MM" → hasta esa hora muestra "Abre el …" y no se puede pulsar. Se activa solo.
+  //   Para probarlo antes: abre la página con ?prueba al final (mercadillo.html?prueba).
   apartados: [
     { nombre: "Hazte voluntario",       hasta: "2026-11-15", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUMDVaOUY4VlVQRDRET0o4Njc0SUdURFlJQy4u" },
     { nombre: "Solidary Talent",        id: "solidary-talent", cartel: "img/solidary-talent.jpg", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUQkZMWDVVM0FNTlk4SU80OTRZMk5VUjlaMC4u" },
     { nombre: "Percha Zero",            enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RURFJSTjFOSlZIODk4WjQ4STVBODdPNUU0Si4u" },
-    { nombre: "Reservas Mercadillo",    enlace: "" },
+    { nombre: "Reservas Mercadillo",    abre: "2026-12-02T11:00", enlace: "https://www.nabegos.com/inditex2026/landing/" },
     { nombre: "Lotes Zara Home",        enlace: "" },
     { nombre: "El Proyecto",            id: "el-proyecto", ficha: "proyecto" }
   ],
@@ -345,11 +347,15 @@ const CONFIG = {
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
+    { fecha: "2026-12-01", evento: "Reservas", importante: true,
+      titulo: "Reserva tu plaza en el Mercadillo",
+      texto: "Fase 1: mañana, miércoles 2 a las 11:00, para venir solo el 10 o el 11. Fase 2: viernes 4 a las 11:00, con acompañante del 14 al 18. Una reserva por fase.",
+      enlace: "index.html#reservas-mercadillo" },
     { fecha: "2026-10-21", evento: "Mercadillo Solidario", importante: true,
       titulo: "Del 10 al 18 de diciembre",
       texto: "Aquí tienes todo: voluntariado, Solidary Talent, Percha Zero, reservas, lotes Zara Home y el proyecto al que ayudamos.",
       enlace: "" },
-    { fecha: "2026-11-10", evento: "Voluntariado", importante: true,
+    { fecha: "2026-11-10", evento: "Voluntariado",
       titulo: "Apúntate hasta el 15 de noviembre",
       texto: "El plazo para inscribirte como voluntario del Mercadillo termina el 15 de noviembre. ¡Te esperamos!",
       enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUMDVaOUY4VlVQRDRET0o4Njc0SUdURFlJQy4u" }
@@ -381,9 +387,11 @@ const CONFIG = {
   const burra = $('burra');
   burra.innerHTML = CONFIG.apartados.map((a0, n) => {
     const cerrado = a0.hasta && hoy > parse(a0.hasta);
-    const a = cerrado ? { ...a0, enlace: '', cartel: '', ficha: '' } : a0;
+    const antes = a0.abre && new Date() < new Date(a0.abre) && !/[?&]prueba\b/.test(location.search);
+    const a = (cerrado || antes) ? { ...a0, enlace: '', cartel: '', ficha: '' } : a0;
     const dia = a0.hasta ? corto(parse(a0.hasta)) : '';
-    const ir = cerrado ? 'Plazo cerrado' : (a.enlace || a.cartel || a.ficha) ? (a0.hasta ? `<b class="et-plazo">Hasta el ${esc(dia)}</b>` : '→') : 'Próximamente';
+    const ab = a0.abre ? new Date(a0.abre) : null;
+    const ir = antes ? `<b class="et-plazo">Abre el ${esc(corto(ab))} · ${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}</b>` : cerrado ? 'Plazo cerrado' : (a.enlace || a.cartel || a.ficha) ? (a0.hasta ? `<b class="et-plazo">Hasta el ${esc(dia)}</b>` : '→') : 'Próximamente';
     const tag = a.enlace || a.cartel || a.ficha ? 'a' : 'div';
     const attrs = a.ficha ? ` href="#${esc(a.id || 'ficha-' + n)}" data-ficha="${n}"`
       : a.cartel ? ` href="#${esc(a.id || 'cartel-' + n)}" data-cartel="${n}"`
