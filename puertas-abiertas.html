@@ -141,6 +141,22 @@ button{font:inherit;color:inherit}
 .turno.sin .tras{color:var(--soft)}
 a.turno{cursor:pointer}
 
+/* ---------- Inscripción ---------- */
+.insc{width:min(700px,100%);margin:0 auto clamp(56px,9vh,96px);border:1px solid var(--ink);padding:clamp(22px,3vw,32px)}
+.insc.on{background:var(--warm)}
+.in-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px}
+.in-k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.in-st{font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:5px 9px 4px;border:1px solid var(--ink)}
+.insc.on .in-st{background:var(--acento);border-color:var(--acento);color:#fff}
+.in-cuando{margin-top:14px;font-weight:200;font-size:clamp(28px,4.6vw,42px);line-height:1.02;letter-spacing:-.035em}
+.in-cuando em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.in-reglas{list-style:none;margin-top:22px;border-top:1px solid var(--ink)}
+.in-reglas li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.in-reglas li span{font-size:10px;letter-spacing:.2em;color:var(--acento);padding-top:4px}
+.in-reglas b{font-weight:500}
+.in-btn{display:inline-block;margin-top:20px;background:var(--ink);color:#fff;text-decoration:none;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:13px 18px 12px;transition:background .3s}
+.in-btn:hover{background:var(--acento)}
+
 /* ---------- Normas ---------- */
 .normas{width:min(700px,100%);margin:0 auto clamp(64px,11vh,120px);border-top:1px solid var(--ink);padding-top:28px}
 .normas h2{font-weight:200;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.05}
@@ -197,6 +213,8 @@ em{font-variant-numeric:lining-nums}
     <p class="kicker" id="kicker"></p>
     <h1 class="frase" id="frase"></h1>
   </main>
+
+  <section class="insc" id="insc" aria-labelledby="inscTit"></section>
 
   <section class="naves" id="naves" aria-label="Fechas y turnos de visita"></section>
 
@@ -262,6 +280,20 @@ const CONFIG = {
     ]}
   ],
 
+  // Inscripciones. abre: fecha y hora de apertura (se activa sola). enlace: web de inscripción.
+  // Las puertas sin enlace propio usan este. Para probar antes de la hora: puertas-abiertas.html?prueba
+  inscripcion: {
+    abre: "2026-12-03T11:00",
+    cuando: "Jueves 3 de diciembre, *11:00 h*",
+    enlace: "",
+    reglas: [
+      "**Una reserva por empleado.**",
+      "En tu reserva puedes inscribir **hasta 2 visitas**.",
+      "¿Vienes tú también a la visita? Entonces **solo puedes inscribir 1 visita**.",
+      "**No pueden venir menores de edad.**"
+    ]
+  },
+
   // Normas de la visita. EJEMPLO: revísalas con Seguridad / PRL antes de publicar.
   normasNota: "Léelas antes de apuntarte. Son necesarias para que la visita sea segura para todos.",
   normas: [
@@ -291,6 +323,10 @@ const CONFIG = {
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
+    { fecha: "2026-12-01", evento: "Inscripciones", importante: true,
+      titulo: "Jueves 3 de diciembre, a las 11:00",
+      texto: "Abrimos las inscripciones. Una reserva por empleado, con hasta 2 visitas (1 si vienes tú). No pueden venir menores de edad.",
+      enlace: "#insc" },
     { fecha: "2026-10-21", evento: "Puertas abiertas", importante: true,
       titulo: "Lee las normas antes de venir",
       texto: "Las encontrarás al final de esta página. Son obligatorias para hacer la visita.",
@@ -325,12 +361,29 @@ const CONFIG = {
   /* ---------- Naves y turnos ---------- */
   const CUBIERTA = '<svg class="cubierta" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 41 L100 3 L200 41"/><path d="M6 41 H194"/></svg>';
   const fDia = new Intl.DateTimeFormat('es-ES', { weekday:'long' });
+  const I = CONFIG.inscripcion || {};
+  const prueba = /[?&]prueba\b/.test(location.search);
+  const abierta = I.abre ? (new Date() >= new Date(I.abre) || prueba) : true;
+  const abreCorto = I.abre ? (() => { const x = new Date(I.abre); return `Abre el ${x.getDate()} dic · ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`; })() : '';
+  if (I.reglas) {
+    const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const hoy0 = new Date(); hoy0.setHours(0,0,0,0);
+    const a0 = new Date(I.abre); a0.setHours(0,0,0,0);
+    const dd = Math.round((a0 - hoy0) / 864e5);
+    const st = abierta ? 'Abiertas' : dd === 0 ? 'Abren hoy' : dd === 1 ? 'Abren mañana' : 'Abren en ' + dd + ' días';
+    $('insc').classList.toggle('on', abierta);
+    $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st">${st}</span></div>
+      <div class="in-cuando">${esc(I.cuando || '').replace(/\*(.+?)\*/g, '<em>$1</em>')}</div>
+      <ol class="in-reglas">${I.reglas.map((t, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><div>${neg(t)}</div></li>`).join('')}</ol>
+      ${abierta && I.enlace ? `<a class="in-btn" href="${esc(I.enlace)}" target="_blank" rel="noopener">Inscribirme →</a>` : ''}`;
+  }
   $('naves').innerHTML = CONFIG.fechas.map((f, n) => {
     const d = parse(f.fecha);
-    const turnos = f.turnos.map(t => {
+    const turnos = f.turnos.map(t0 => {
+      const t = { ...t0, enlace: abierta ? (t0.enlace || I.enlace || '') : '' };
       const franja = parseInt(t.hora, 10) < 14 ? 'Mañana' : 'Tarde';
       const tag = t.enlace ? 'a' : 'div';
-      const tras = t.enlace ? '<b>Apúntate</b>→' : 'Inscripción<br>próximamente';
+      const tras = t.enlace ? '<b>Apúntate</b>→' : (!abierta && abreCorto) ? abreCorto.replace(' · ', '<br>') : 'Inscripción<br>próximamente';
       return `<${tag} class="turno${t.enlace ? '' : ' sin'}"${t.enlace ? ` href="${esc(t.enlace)}" target="_blank" rel="noopener" aria-label="Apuntarme al turno de las ${esc(t.hora)}"` : ' tabindex="0"'}>
         <span class="tu-hora"><b>${esc(t.hora)}</b><span>${franja}</span></span>
         <span class="puerta"><span class="tras">${tras}</span><span class="persiana"></span></span></${tag}>`;
