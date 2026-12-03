@@ -325,15 +325,15 @@ const CONFIG = {
     diasNuevo: 3,
     saludo: {
       titulo: "Bienvenido a las puertas abiertas",
-      texto: "Elige una fecha y un turno: cada puerta te lleva a su inscripción."
+      texto: "Las plazas ya están completas. En los próximos días confirmaremos por correo electrónico quién tiene plaza."
     }
   },
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
     { fecha: "2026-12-03", evento: "Inscripciones", importante: true,
-      titulo: "Plazas agotadas",
-      texto: "Se han cubierto todas las plazas de las jornadas de puertas abiertas. ¡Gracias por la respuesta!",
+      titulo: "¡Gracias por inscribirte!",
+      texto: "Las plazas ya están completas. En los próximos días te confirmaremos por correo electrónico si tienes plaza concedida.",
       enlace: "#insc" },
     { fecha: "2026-12-01", evento: "Inscripciones",
       titulo: "Jueves 3 de diciembre, a las 11:00",
@@ -385,6 +385,12 @@ const CONFIG = {
     const st = I.completo ? 'Plazas agotadas' : abierta ? 'Abiertas' : dd === 0 ? 'Abren hoy' : dd === 1 ? 'Abren mañana' : 'Abren en ' + dd + ' días';
     $('insc').classList.toggle('on', abierta && !I.completo);
     $('insc').classList.toggle('lleno', !!I.completo);
+    if (I.completo) {
+      $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st">Plazas completas</span></div>
+        <div class="in-cuando">¡Gracias por <em>inscribirte!</em></div>
+        <p class="in-lleno">Las plazas de las jornadas de puertas abiertas ya están completas.</p>
+        <p class="in-lleno" style="margin-top:10px">En los próximos días te confirmaremos <b>por correo electrónico</b> si tienes plaza concedida.</p>`;
+    } else
     $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st">${st}</span></div>
       <div class="in-cuando">${esc(I.cuando || '').replace(/\*(.+?)\*/g, '<em>$1</em>')}</div>
       <ol class="in-reglas">${I.reglas.map((t, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><div>${neg(t)}</div></li>`).join('')}</ol>
