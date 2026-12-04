@@ -305,7 +305,7 @@ const CONFIG = {
   //   siempre: true → el enlace funciona también antes de esa hora (solo cambia el texto: "Abre el…" / "Reservas abiertas").
   apartados: [
     { nombre: "Hazte voluntario",       hasta: "2026-11-15", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUMDVaOUY4VlVQRDRET0o4Njc0SUdURFlJQy4u" },
-    { nombre: "Solidary Talent",        id: "solidary-talent", cartel: "img/solidary-talent.jpg", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUQkZMWDVVM0FNTlk4SU80OTRZMk5VUjlaMC4u" },
+    { nombre: "Solidary Talent",        id: "solidary-talent", cartel: "img/solidary-talent-lineup.jpg", enlace: "" },
     { nombre: "Percha Zero",            enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RURFJSTjFOSlZIODk4WjQ4STVBODdPNUU0Si4u" },
     { nombre: "Reservas Mercadillo",    abre: "2026-12-02T11:00", siempre: true, enlace: "index.html#reservas-mercadillo" },
     { nombre: "Lotes Zara Home",        enlace: "" },
@@ -348,6 +348,10 @@ const CONFIG = {
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
+    { fecha: "2026-12-04", evento: "Solidary Talent", importante: true,
+      titulo: "Cartel completo",
+      texto: "7 días, 14 actuaciones: DJs, voces, baile, rock melódico… y sorpresas. Del 10 al 18 de diciembre. ¡Mira el line-up!",
+      enlace: "#solidary-talent" },
     { fecha: "2026-12-01", evento: "Reservas", importante: true,
       titulo: "Reserva tu plaza en el Mercadillo",
       texto: "Fase 1: mañana, miércoles 2 a las 11:00, para venir solo el 10 o el 11. Fase 2: viernes 4 a las 11:00, con acompañante del 14 al 18. Importante: confirma el email que recibirás para activar tu QR.",
@@ -416,6 +420,7 @@ const CONFIG = {
     const a = CONFIG.apartados[n]; if (!a || !a.cartel) return;
     $('visorImg').src = a.cartel; $('visorImg').alt = 'Cartel ' + a.nombre;
     ['visorCartel', 'visorBtn'].forEach(id => { const el = $(id); if (a.enlace) el.href = a.enlace; else el.removeAttribute('href'); });
+    if (!a.enlace) $('visorCartel').href = a.cartel;   // sin formulario: pulsar el cartel lo abre a tamaño completo (zoom en el móvil)
     $('visorBtn').style.display = a.enlace ? '' : 'none';
     document.querySelector('.visor-nota').style.display = a.enlace ? '' : 'none';
     visor.classList.add('on'); document.body.classList.add('bloq');
