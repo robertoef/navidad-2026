@@ -135,6 +135,7 @@ button{font:inherit;color:inherit}
 .et-ir{font-size:12px;color:var(--soft);transition:transform .35s,color .35s}
 .ropa:hover .etiqueta{background:var(--warm)}
 .ropa:hover .et-ir{transform:translateX(5px);color:var(--ink)}
+.et-desp{font-weight:500;color:var(--acento)}
 .et-plazo{font-weight:500;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acento)}
 .ropa.pronto .et-ir{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
 .burra.foco .ropa:not(:hover) .etiqueta{opacity:.4;transition:opacity .35s,background .4s}
@@ -162,6 +163,14 @@ body.bloq{overflow:hidden}
 .ficha.on .ficha-in > :nth-child(2){transition-delay:.08s}.ficha.on .ficha-in > :nth-child(3){transition-delay:.16s}
 .ficha.on .ficha-in > :nth-child(4){transition-delay:.24s}.ficha.on .ficha-in > :nth-child(n+5){transition-delay:.32s}
 /* Line-up Solidary Talent */
+.lu-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.1,1);scroll-margin-top:24px;margin-top:calc(-1 * clamp(40px,7vh,90px));transition:grid-template-rows .7s cubic-bezier(.2,.7,.1,1),margin .7s}
+.lu-wrap.on{grid-template-rows:1fr}
+.lu-clip{overflow:hidden;min-height:0}
+.lu-wrap .lu{margin-bottom:0}
+.lu-wrap.on{margin-bottom:clamp(56px,9vh,96px)}
+.lu-wrap:not(.on) .lu-clip{visibility:hidden}
+.lu-wrap .lu{opacity:0;transform:translateY(-12px);transition:opacity .5s,transform .7s}
+.lu-wrap.on .lu{opacity:1;transform:none;transition-delay:.15s}
 .lu{width:min(760px,100%);margin:0 auto clamp(56px,9vh,96px);border:1px solid var(--ink);padding:clamp(20px,3.4vw,36px);background:#fff;position:relative;scroll-margin-top:24px}
 .lu:empty{display:none}
 .lu-k{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--acento);font-weight:500}
@@ -265,9 +274,9 @@ em{font-variant-numeric:lining-nums}
     <h1 class="frase" id="frase"></h1>
   </main>
 
-  <section class="lu" id="solidary-talent" aria-label="Solidary Talent · line-up"></section>
-
   <nav class="burra" id="burra" aria-label="Apartados del Mercadillo Solidario"></nav>
+
+  <div class="lu-wrap" id="solidary-talent"><div class="lu-clip"><section class="lu" id="luBox" aria-label="Solidary Talent · line-up"></section></div></div>
 
   <footer class="pie"><a href="index.html">Volver a Navidad 2026</a></footer>
 </div>
@@ -332,14 +341,14 @@ const CONFIG = {
   // cartel: si lo tiene, al pulsar se abre el cartel a pantalla completa; pulsar el cartel abre "enlace".
   // id: permite enlazar directamente al cartel (ej. mercadillo.html#solidary-talent).
   // ficha: "proyecto" → al pulsar se abre la ficha del proyecto solidario (ver "proyecto").
-  // Solidary Talent: el line-up se muestra en un recuadro de la propia página (ver "lineup"); la percha baja hasta él.
+  // despliega: true → al pulsar la percha se despliega debajo su contenido (Solidary Talent: ver "lineup").
   // hasta: "AAAA-MM-DD" → muestra "Hasta el …" y, pasada esa fecha, el apartado se cierra solo ("Plazo cerrado").
   // abre: "AAAA-MM-DDTHH:MM" → hasta esa hora muestra "Abre el …" y no se puede pulsar. Se activa solo.
   //   Para probarlo antes: abre la página con ?prueba al final (mercadillo.html?prueba).
   //   siempre: true → el enlace funciona también antes de esa hora (solo cambia el texto: "Abre el…" / "Reservas abiertas").
   apartados: [
     { nombre: "Hazte voluntario",       hasta: "2026-11-15", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUMDVaOUY4VlVQRDRET0o4Njc0SUdURFlJQy4u" },
-    { nombre: "Solidary Talent",        enlace: "#solidary-talent" },
+    { nombre: "Solidary Talent",        enlace: "#solidary-talent", despliega: true },
     { nombre: "Percha Zero",            enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RURFJSTjFOSlZIODk4WjQ4STVBODdPNUU0Si4u" },
     { nombre: "Reservas Mercadillo",    abre: "2026-12-02T11:00", siempre: true, enlace: "index.html#reservas-mercadillo" },
     { nombre: "Lotes Zara Home",        enlace: "" },
@@ -450,7 +459,7 @@ const CONFIG = {
     const a = (cerrado || antes) ? { ...a0, enlace: '', cartel: '', ficha: '' } : a0;
     const dia = a0.hasta ? corto(parse(a0.hasta)) : '';
     const ab = a0.abre ? new Date(a0.abre) : null;
-    const ir = pre ? `<b class="et-plazo">Abre el ${esc(corto(ab))} · ${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}</b>` : cerrado ? 'Plazo cerrado' : (a0.abre && a0.siempre) ? '<b class="et-plazo">Reservas abiertas</b>' : (a.enlace || a.cartel || a.ficha) ? (a0.hasta ? `<b class="et-plazo">Hasta el ${esc(dia)}</b>` : '→') : 'Próximamente';
+    const ir = a0.despliega ? `<span class="et-desp">Ver line-up ↓</span>` : pre ? `<b class="et-plazo">Abre el ${esc(corto(ab))} · ${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}</b>` : cerrado ? 'Plazo cerrado' : (a0.abre && a0.siempre) ? '<b class="et-plazo">Reservas abiertas</b>' : (a.enlace || a.cartel || a.ficha) ? (a0.hasta ? `<b class="et-plazo">Hasta el ${esc(dia)}</b>` : '→') : 'Próximamente';
     const tag = a.enlace || a.cartel || a.ficha ? 'a' : 'div';
     const attrs = a.ficha ? ` href="#${esc(a.id || 'ficha-' + n)}" data-ficha="${n}"`
       : a.cartel ? ` href="#${esc(a.id || 'cartel-' + n)}" data-cartel="${n}"`
@@ -519,7 +528,7 @@ const CONFIG = {
     const sem = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
     const hoyS = new Date().toDateString();
     const acto = ([n, r]) => `<div class="lu-acto"><b>${esc(n)}</b>${r ? `<em>${esc(r)}</em>` : ''}</div>`;
-    $('solidary-talent').innerHTML = `
+    $('luBox').innerHTML = `
       <p class="lu-k">${esc(L.antetitulo)}</p>
       <div class="lu-cab"><h2 class="lu-tit">${enfasis(L.titulo)}</h2><p class="lu-lema">${enfasis(L.lema)}</p></div>
       <div class="lu-fechas"><b>${esc(L.fechas)}</b><span>Mercadillo Solidario</span></div>
@@ -530,10 +539,17 @@ const CONFIG = {
       }).join('')}</div>
       ${L.ademas ? `<div class="lu-mas"><p class="t">${enfasis(L.ademas.titulo)}</p>${L.ademas.actos.map(([n, r]) => `<div class="a"><b>${esc(n)}</b><em>${esc(r)}</em></div>`).join('')}</div>` : ''}`;
   }
-  if (L && location.hash === '#solidary-talent') setTimeout(() => $('solidary-talent').scrollIntoView({ behavior: 'smooth', block: 'start' }), 500);
+  const luW = $('solidary-talent');
+  function desplegarLU(abrir) {
+    luW.classList.toggle('on', abrir);
+    document.querySelectorAll('a[href="#solidary-talent"] .et-desp').forEach(x => x.textContent = abrir ? 'Cerrar ↑' : 'Ver line-up ↓');
+    if (abrir) setTimeout(() => luW.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250);
+  }
+  if (L && location.hash === '#solidary-talent') setTimeout(() => desplegarLU(true), 500);
+  addEventListener('hashchange', () => { if (location.hash === '#solidary-talent') desplegarLU(true); });
   burra.addEventListener('click', e => {
     const r = e.target.closest('a[href="#solidary-talent"]'); if (!r) return;
-    e.preventDefault(); $('solidary-talent').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    e.preventDefault(); desplegarLU(!luW.classList.contains('on'));
   });
 
   burra.addEventListener('click', e => {
