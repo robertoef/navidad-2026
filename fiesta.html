@@ -314,11 +314,13 @@ const CONFIG = {
   //   despliega: "agenda" → al pasar el ratón se abre la agenda de horarios (ver "agenda")
   //   despliega: "cartelera" → al pasar el ratón se abre la cartelera de películas (ver "cartelera")
   //   enlace: abre otra página o formulario. Vacío y sin despliegue → "Próximamente".
+  //   abre: "AAAA-MM-DDTHH:MM" → hasta esa hora no se puede pulsar ("Abre hoy · 12:00"). Se activa solo.
+  //     Para probarlo antes: fiesta.html?prueba
   apartados: [
     { nombre: "Temática",          despliega: "imagen", imagen: "img/tematica.jpg" },   // sube la imagen a la carpeta img con ese nombre exacto
     { nombre: "Fecha y horarios",  despliega: "agenda" },
     { nombre: "Elige tu peli",     despliega: "cartelera" },
-    { nombre: "Inscripciones",     enlace: "" }
+    { nombre: "Inscripciones",     abre: "2026-12-04T12:00", enlace: "https://navidadecine2026.com/home" }
   ],
 
   // Agenda de la fiesta (apartado "Fecha y horarios")
@@ -369,7 +371,11 @@ const CONFIG = {
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
-    { fecha: "2026-10-21", evento: "Fiesta infantil", importante: true,
+    { fecha: "2026-12-04", evento: "Inscripciones", importante: true,
+      titulo: "Inscripciones: hoy a las 12:00",
+      texto: "Hoy, viernes 4, a las 12:00 abrimos las inscripciones para la Fiesta infantil del 20 de diciembre. Elige tu peli y reserva tu plaza.",
+      enlace: "" },
+    { fecha: "2026-10-21", evento: "Fiesta infantil",
       titulo: "Guarda la fecha: 20 de diciembre",
       texto: "Muy pronto publicaremos la temática, los horarios, las películas y las inscripciones.",
       enlace: "" }
@@ -446,10 +452,15 @@ const CONFIG = {
       : `<div class="panel-vacio"><span><em>${esc(a.nombre)}</em><br><br>Imagen próximamente</span></div>`;
     return '';
   }
-  caja.innerHTML = CONFIG.apartados.map((a, n) => {
+  caja.innerHTML = CONFIG.apartados.map((a0, n) => {
+    const ab = a0.abre ? new Date(a0.abre) : null;
+    const pre = ab && new Date() < ab && !/[?&]prueba\b/.test(location.search);
+    const a = pre ? { ...a0, enlace: '' } : a0;
+    const hh = ab ? `${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}` : '';
+    const mismoDia = ab && new Date().toDateString() === ab.toDateString();
     const desp = !!a.despliega;
     const tag = a.enlace && !desp ? 'a' : 'div';
-    const ir = desp ? (toque.matches ? 'Toca para ver ↓' : 'Ver ↓') : a.enlace ? '→' : 'Próximamente';
+    const ir = desp ? (toque.matches ? 'Toca para ver ↓' : 'Ver ↓') : a.enlace ? '→' : pre ? (mismoDia ? 'Abre hoy · ' : `Abre el ${ab.getDate()} dic · `) + hh : 'Próximamente';
     const ext = a.enlace && /^https?:/.test(a.enlace) ? ' target="_blank" rel="noopener"' : '';
     return `<${tag} class="entrada${desp ? ' desp' : a.enlace ? '' : ' pronto'}" style="animation-delay:${1 + n * .12}s"${tag === 'a' ? ` href="${esc(a.enlace)}"${ext}` : ''}${desp ? ` data-n="${n}" tabindex="0" aria-expanded="false"` : ''}>
       <span class="talon"><span>${String(n + 1).padStart(2, '0')}</span></span>
