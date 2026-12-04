@@ -161,6 +161,37 @@ body.bloq{overflow:hidden}
 .ficha.on .ficha-in > *{opacity:1;transform:none}
 .ficha.on .ficha-in > :nth-child(2){transition-delay:.08s}.ficha.on .ficha-in > :nth-child(3){transition-delay:.16s}
 .ficha.on .ficha-in > :nth-child(4){transition-delay:.24s}.ficha.on .ficha-in > :nth-child(n+5){transition-delay:.32s}
+/* Line-up Solidary Talent */
+.lu{width:min(760px,100%);margin:0 auto clamp(56px,9vh,96px);border:1px solid var(--ink);padding:clamp(20px,3.4vw,36px);background:#fff;position:relative;scroll-margin-top:24px}
+.lu:empty{display:none}
+.lu-k{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.lu-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;margin-top:14px}
+.lu-tit{font-weight:200;font-size:clamp(52px,9vw,104px);line-height:.86;letter-spacing:-.055em}
+.lu-tit em{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:1.18em;letter-spacing:-.025em;color:var(--acento);margin:-.08em 0 0 .5em;font-variant-numeric:lining-nums}
+.lu-lema{max-width:300px;text-align:right;font-weight:200;font-size:clamp(20px,2.4vw,26px);line-height:1.15;letter-spacing:-.02em;padding-bottom:10px}
+.lu-lema::before{content:"";display:block;width:40px;height:1.5px;background:var(--acento);margin:0 0 14px auto}
+.lu-lema em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;color:var(--acento)}
+.lu-fechas{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:clamp(30px,5vh,48px);padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.lu-fechas b{font-weight:300;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em}
+.lu-fechas span{font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.lu-dia{display:grid;grid-template-columns:clamp(96px,17vw,170px) 1fr;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.lu-dia.pasado{opacity:.38}
+.lu-dia.hoy{background:var(--warm);margin:0 -12px;padding-left:12px;padding-right:12px}
+.lu-f{display:flex;align-items:center;gap:12px}
+.lu-f b{font-weight:200;font-size:clamp(44px,6vw,64px);line-height:.9;letter-spacing:-.05em;min-width:1.15em}
+.lu-f span{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;line-height:1.6;color:var(--soft)}
+.lu-f i{display:block;font-style:normal;color:#fff;background:var(--acento);padding:2px 6px 1px;margin-top:4px;width:max-content}
+.lu-acto{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;line-height:1.15}
+.lu-acto + .lu-acto{margin-top:6px}
+.lu-acto b{font-weight:400;font-size:clamp(17px,2.3vw,26px);text-transform:uppercase;letter-spacing:-.01em}
+.lu-acto em,.lu-mas em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(18px,2.2vw,24px);color:var(--acento);font-variant-numeric:lining-nums}
+.lu-sem{padding:22px 0 4px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.lu-mas{display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 34px;align-items:baseline;margin-top:30px;background:var(--warm);padding:22px 26px}
+.lu-mas .t{font-weight:200;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.02em}
+.lu-mas .t em{font-size:1.1em}
+.lu-mas .a b{display:block;font-weight:400;font-size:clamp(15px,1.8vw,19px);text-transform:uppercase}
+.lu-mas .a em{font-size:clamp(17px,1.9vw,21px)}
+@media (max-width:620px){.lu-dia{grid-template-columns:64px 1fr;align-items:start}.lu-f{flex-direction:column;align-items:flex-start;gap:6px}.lu-f b{font-size:40px}.lu-f span{font-size:8.5px;letter-spacing:.18em;line-height:1.4}.lu-acto b{font-size:16px}.lu-acto em{font-size:17px}.lu-lema{text-align:left;max-width:none}.lu-lema::before{margin:0 0 12px}.lu-mas{grid-template-columns:1fr 1fr}.lu-mas .t{grid-column:1/-1}.lu-fechas span{display:none}}
 .fi-kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
 .fi-tit{margin-top:18px;font-weight:200;font-size:clamp(40px,6.4vw,78px);line-height:1;letter-spacing:-.04em}
 .fi-tit em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.01em;color:var(--acento)}
@@ -234,6 +265,8 @@ em{font-variant-numeric:lining-nums}
     <h1 class="frase" id="frase"></h1>
   </main>
 
+  <section class="lu" id="solidary-talent" aria-label="Solidary Talent · line-up"></section>
+
   <nav class="burra" id="burra" aria-label="Apartados del Mercadillo Solidario"></nav>
 
   <footer class="pie"><a href="index.html">Volver a Navidad 2026</a></footer>
@@ -299,13 +332,14 @@ const CONFIG = {
   // cartel: si lo tiene, al pulsar se abre el cartel a pantalla completa; pulsar el cartel abre "enlace".
   // id: permite enlazar directamente al cartel (ej. mercadillo.html#solidary-talent).
   // ficha: "proyecto" → al pulsar se abre la ficha del proyecto solidario (ver "proyecto").
+  // Solidary Talent: el line-up se muestra en un recuadro de la propia página (ver "lineup"); la percha baja hasta él.
   // hasta: "AAAA-MM-DD" → muestra "Hasta el …" y, pasada esa fecha, el apartado se cierra solo ("Plazo cerrado").
   // abre: "AAAA-MM-DDTHH:MM" → hasta esa hora muestra "Abre el …" y no se puede pulsar. Se activa solo.
   //   Para probarlo antes: abre la página con ?prueba al final (mercadillo.html?prueba).
   //   siempre: true → el enlace funciona también antes de esa hora (solo cambia el texto: "Abre el…" / "Reservas abiertas").
   apartados: [
     { nombre: "Hazte voluntario",       hasta: "2026-11-15", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUMDVaOUY4VlVQRDRET0o4Njc0SUdURFlJQy4u" },
-    { nombre: "Solidary Talent",        id: "solidary-talent", cartel: "img/solidary-talent-lineup.jpg", enlace: "" },
+    { nombre: "Solidary Talent",        enlace: "#solidary-talent" },
     { nombre: "Percha Zero",            enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RURFJSTjFOSlZIODk4WjQ4STVBODdPNUU0Si4u" },
     { nombre: "Reservas Mercadillo",    abre: "2026-12-02T11:00", siempre: true, enlace: "index.html#reservas-mercadillo" },
     { nombre: "Lotes Zara Home",        enlace: "" },
@@ -313,6 +347,25 @@ const CONFIG = {
   ],
 
   // Ficha "El Proyecto": a dónde va lo recaudado. *palabra* = cursiva en rojo.
+  // Line-up de Solidary Talent: recuadro sobre las perchas. Enlace directo: mercadillo.html#solidary-talent
+  // *palabra* = cursiva en rojo. "semana": texto que separa antes de ese día.
+  lineup: {
+    antetitulo: "Navidad 2026 · Line-up",
+    titulo: "Solidary *Talent*",
+    lema: "Disfruta del talento de tus *compañeros.*",
+    fechas: "Del 10 al 18 de diciembre",
+    dias: [
+      { fecha: "2026-12-10", actos: [["Sergio Bonilla", "DJ"], ["Marina San Román + Blanca de Miguel", "Baile"]] },
+      { fecha: "2026-12-11", actos: [["Roberto Román", "DJ"], ["Irene Vega", "Voz"]] },
+      { fecha: "2026-12-14", semana: "Segunda semana", actos: [["Sergio Bonilla", "DJ"], ["Iván Blasco + Roberto Esteban", "Versiones acústicas"]] },
+      { fecha: "2026-12-15", actos: [["Jonás Deito", "DJ"], ["Javier Vives + Blanca de Miguel", "Versiones acústicas"]] },
+      { fecha: "2026-12-16", actos: [["Jonás Deito", "DJ"], ["Javier Vives + Sofía Yzuel", "15:30 h"]] },
+      { fecha: "2026-12-17", actos: [["Irene Vega", "Voz"], ["Iván Calahorra", "Voz"]] },
+      { fecha: "2026-12-18", actos: [["Jorge Ducar", "DJ"], ["El Bandido", "Rock melódico"]] }
+    ],
+    ademas: { titulo: "Y además, *sorpresas…*", actos: [["Paloma Repiso", "Impro"], ["Rocío Bueno", "Glowy Bloom®"]] }
+  },
+
   proyecto: {
     antetitulo: "El proyecto · Fundación CEDES",
     titulo: "Que su casa siga siendo *su hogar.*",
@@ -460,14 +513,39 @@ const CONFIG = {
     ficha.classList.remove('on'); document.body.classList.remove('bloq');
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
+  /* ---------- Line-up Solidary Talent ---------- */
+  const L = CONFIG.lineup;
+  if (L) {
+    const sem = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const hoyS = new Date().toDateString();
+    const acto = ([n, r]) => `<div class="lu-acto"><b>${esc(n)}</b>${r ? `<em>${esc(r)}</em>` : ''}</div>`;
+    $('solidary-talent').innerHTML = `
+      <p class="lu-k">${esc(L.antetitulo)}</p>
+      <div class="lu-cab"><h2 class="lu-tit">${enfasis(L.titulo)}</h2><p class="lu-lema">${enfasis(L.lema)}</p></div>
+      <div class="lu-fechas"><b>${esc(L.fechas)}</b><span>Mercadillo Solidario</span></div>
+      <div>${L.dias.map(d => {
+        const f = parse(d.fecha), hoyD = f.toDateString() === hoyS, pas = !hoyD && f < hoy;
+        return (d.semana ? `<p class="lu-sem">${esc(d.semana)}</p>` : '') +
+          `<div class="lu-dia${hoyD ? ' hoy' : pas ? ' pasado' : ''}"><div class="lu-f"><b>${f.getDate()}</b><span>${sem[f.getDay()]}<br>dic${hoyD ? '<i>Hoy</i>' : ''}</span></div><div>${d.actos.map(acto).join('')}</div></div>`;
+      }).join('')}</div>
+      ${L.ademas ? `<div class="lu-mas"><p class="t">${enfasis(L.ademas.titulo)}</p>${L.ademas.actos.map(([n, r]) => `<div class="a"><b>${esc(n)}</b><em>${esc(r)}</em></div>`).join('')}</div>` : ''}`;
+  }
+  if (L && location.hash === '#solidary-talent') setTimeout(() => $('solidary-talent').scrollIntoView({ behavior: 'smooth', block: 'start' }), 500);
+  burra.addEventListener('click', e => {
+    const r = e.target.closest('a[href="#solidary-talent"]'); if (!r) return;
+    e.preventDefault(); $('solidary-talent').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
   burra.addEventListener('click', e => {
     const r = e.target.closest('[data-ficha]'); if (!r) return;
-    e.preventDefault(); history.replaceState(null, '', r.getAttribute('href')); abrirFicha();
+    e.preventDefault(); history.replaceState(null, '', r.getAttribute('href'));
+    abrirFicha();
   });
   $('fichaX').onclick = cerrarFicha;
   $('fichaVolver').onclick = cerrarFicha;
   addEventListener('keydown', e => { if (e.key === 'Escape' && ficha.classList.contains('on')) cerrarFicha(); });
-  if (CONFIG.apartados.some(a => a.ficha && a.id && '#' + a.id === location.hash)) setTimeout(abrirFicha, 400);
+  const fh = CONFIG.apartados.find(a => a.ficha && a.id && '#' + a.id === location.hash);
+  if (fh) setTimeout(abrirFicha, 400);
 
   // Enlace directo: mercadillo.html#solidary-talent abre el cartel al entrar
   const directo = CONFIG.apartados.findIndex(a => a.cartel && a.id && '#' + a.id === location.hash);
