@@ -117,6 +117,20 @@ button{font:inherit;color:inherit}
 .frase{font-size:clamp(40px,6.4vw,104px)}
 
 /* ---------- Entradas ---------- */
+.insc{width:min(620px,100%);margin:0 auto clamp(48px,8vh,80px);border:1px solid var(--ink);padding:clamp(20px,3vw,30px);background:#fff;position:relative}
+.insc.on{background:var(--warm)}
+.in-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px}
+.in-k{white-space:nowrap;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.in-st{font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:5px 9px 4px;border:1px solid var(--ink)}
+.insc.on .in-st{background:var(--acento);border-color:var(--acento);color:#fff}
+.in-cuando{margin-top:14px;font-weight:200;font-size:clamp(28px,4.6vw,40px);line-height:1.04;letter-spacing:-.035em}
+.in-cuando em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.in-reglas{list-style:none;margin-top:20px;border-top:1px solid var(--ink)}
+.in-reglas li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.in-reglas li span{font-size:10px;letter-spacing:.2em;color:var(--acento);padding-top:4px}
+.in-reglas b{font-weight:500}
+.in-btn{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;text-decoration:none;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:13px 18px 12px;transition:background .3s}
+.in-btn:hover{background:var(--acento)}
 .entradas{width:min(620px,100%);margin:0 auto clamp(64px,11vh,120px);display:grid;grid-template-columns:repeat(2,1fr);gap:28px 32px}
 .entrada{position:relative;display:grid;grid-template-columns:62px 1fr;min-height:128px;text-decoration:none;color:inherit;cursor:pointer;opacity:0;animation:llega .9s cubic-bezier(.2,.7,.1,1) forwards;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 @keyframes llega{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -260,6 +274,8 @@ em{font-variant-numeric:lining-nums}
     <h1 class="frase" id="frase"></h1>
   </main>
 
+  <section class="insc" id="insc" aria-labelledby="inscTit"></section>
+
   <nav class="entradas" id="entradas" aria-label="Apartados de la Fiesta infantil"></nav>
 
   <footer class="pie"><a href="index.html">Volver a Navidad 2026</a></footer>
@@ -369,12 +385,25 @@ const CONFIG = {
     }
   },
 
+  // Comunicado de inscripciones (recuadro sobre los apartados). Se abre solo a la hora de "abre".
+  // Para probarlo antes: fiesta.html?prueba
+  inscripcion: {
+    abre: "2026-12-04T12:00",
+    cuando: "Viernes 4 de diciembre, *12:00 h*",
+    enlace: "https://navidadecine2026.com/home",
+    reglas: [
+      "La fiesta es **solo para hijos e hijas de empleados**.",
+      "Las inscripciones se hacen en la **web de la fiesta**: el botón aparece aquí a las 12:00.",
+      "Antes de inscribirte, echa un vistazo a **Elige tu peli** y a **Fecha y horarios**."
+    ]
+  },
+
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
     { fecha: "2026-12-04", evento: "Inscripciones", importante: true,
       titulo: "Inscripciones: hoy a las 12:00",
-      texto: "Hoy, viernes 4, a las 12:00 abrimos las inscripciones para la Fiesta infantil del 20 de diciembre. Elige tu peli y reserva tu plaza.",
-      enlace: "" },
+      texto: "Hoy, viernes 4, a las 12:00 abrimos las inscripciones para la Fiesta infantil del 20 de diciembre. Solo para hijos e hijas de empleados.",
+      enlace: "#insc" },
     { fecha: "2026-10-21", evento: "Fiesta infantil",
       titulo: "Guarda la fecha: 20 de diciembre",
       texto: "Muy pronto publicaremos la temática, los horarios, las películas y las inscripciones.",
@@ -403,6 +432,20 @@ const CONFIG = {
   $('kicker').innerHTML = CONFIG.antetitulo.split('|').map(esc).join(' <i></i> ');
 
   /* ---------- Entradas ---------- */
+  const I = CONFIG.inscripcion;
+  if (I) {
+    const ab = new Date(I.abre), ahora = new Date();
+    const abierta = ahora >= ab || /[?&]prueba\b/.test(location.search);
+    const d0 = new Date(ab); d0.setHours(0,0,0,0); const h0 = new Date(); h0.setHours(0,0,0,0);
+    const dd = Math.round((d0 - h0) / 864e5);
+    const st = abierta ? 'Abiertas' : dd === 0 ? 'Abren hoy' : dd === 1 ? 'Abren mañana' : 'Abren en ' + dd + ' días';
+    const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    $('insc').classList.toggle('on', abierta);
+    $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st">${st}</span></div>
+      <div class="in-cuando">${esc(I.cuando).replace(/\*(.+?)\*/g, '<em>$1</em>')}</div>
+      <ol class="in-reglas">${I.reglas.map((t, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><div>${neg(abierta ? t.replace('el botón aparece aquí a las 12:00', 'pulsa el botón de abajo') : t)}</div></li>`).join('')}</ol>
+      ${abierta && I.enlace ? `<a class="in-btn" href="${esc(I.enlace)}" target="_blank" rel="noopener">Inscribirme →</a>` : ''}`;
+  }
   const caja = $('entradas');
   const toque = matchMedia('(hover: none), (max-width: 760px)');
   function agendaHTML() {
