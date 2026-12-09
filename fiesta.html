@@ -336,7 +336,7 @@ const CONFIG = {
     { nombre: "Temática",          despliega: "imagen", imagen: "img/tematica.jpg" },   // sube la imagen a la carpeta img con ese nombre exacto
     { nombre: "Fecha y horarios",  despliega: "agenda" },
     { nombre: "Elige tu peli",     despliega: "cartelera" },
-    { nombre: "Inscripciones",     abre: "2026-12-04T12:00", enlace: "https://navidadecine2026.com/home" }
+    { nombre: "Inscripciones",     completo: true, abre: "2026-12-04T12:00", enlace: "https://navidadecine2026.com/home" }
   ],
 
   // Agenda de la fiesta (apartado "Fecha y horarios")
@@ -389,6 +389,7 @@ const CONFIG = {
   // Para probarlo antes: fiesta.html?prueba
   inscripcion: {
     abre: "2026-12-04T12:00",
+    completo: true,          // true → aforo completo: se cierra el recuadro y la entrada "Inscripciones"
     cuando: "Viernes 4 de diciembre, *12:00 h*",
     enlace: "https://navidadecine2026.com/home",
     reglas: [
@@ -401,8 +402,8 @@ const CONFIG = {
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
     { fecha: "2026-12-04", evento: "Inscripciones", importante: true,
-      titulo: "Inscripciones: hoy a las 12:00",
-      texto: "Hoy, viernes 4, a las 12:00 abrimos las inscripciones para la Fiesta infantil del 20 de diciembre. Solo para hijos e hijas de empleados.",
+      titulo: "Aforo completo",
+      texto: "¡Gracias por inscribiros! Ya se han cubierto todas las plazas de la Fiesta infantil. Nos vemos el 20 de diciembre.",
       enlace: "#insc" },
     { fecha: "2026-10-21", evento: "Fiesta infantil",
       titulo: "Guarda la fecha: 20 de diciembre",
@@ -440,8 +441,11 @@ const CONFIG = {
     const dd = Math.round((d0 - h0) / 864e5);
     const st = abierta ? 'Abiertas' : dd === 0 ? 'Abren hoy' : dd === 1 ? 'Abren mañana' : 'Abren en ' + dd + ' días';
     const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-    $('insc').classList.toggle('on', abierta);
-    $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st">${st}</span></div>
+    $('insc').classList.toggle('on', abierta && !I.completo);
+    if (I.completo) $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st" style="background:var(--ink);border-color:var(--ink);color:#fff">Aforo completo</span></div>
+      <div class="in-cuando">¡Gracias por <em>inscribiros!</em></div>
+      <p style="margin-top:16px;font-size:15px;line-height:1.55;color:#333">Ya se han cubierto todas las plazas de la Fiesta infantil. ¡Nos vemos el 20 de diciembre!</p>`;
+    else $('insc').innerHTML = `<div class="in-top"><span class="in-k" id="inscTit">Inscripciones</span><span class="in-st">${st}</span></div>
       <div class="in-cuando">${esc(I.cuando).replace(/\*(.+?)\*/g, '<em>$1</em>')}</div>
       <ol class="in-reglas">${I.reglas.map((t, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><div>${neg(abierta ? t.replace('el botón aparece aquí a las 12:00', 'pulsa el botón de abajo') : t)}</div></li>`).join('')}</ol>
       ${abierta && I.enlace ? `<a class="in-btn" href="${esc(I.enlace)}" target="_blank" rel="noopener">Inscribirme →</a>` : ''}`;
@@ -498,12 +502,12 @@ const CONFIG = {
   caja.innerHTML = CONFIG.apartados.map((a0, n) => {
     const ab = a0.abre ? new Date(a0.abre) : null;
     const pre = ab && new Date() < ab && !/[?&]prueba\b/.test(location.search);
-    const a = pre ? { ...a0, enlace: '' } : a0;
+    const a = (pre || a0.completo) ? { ...a0, enlace: '' } : a0;
     const hh = ab ? `${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}` : '';
     const mismoDia = ab && new Date().toDateString() === ab.toDateString();
     const desp = !!a.despliega;
     const tag = a.enlace && !desp ? 'a' : 'div';
-    const ir = desp ? (toque.matches ? 'Toca para ver ↓' : 'Ver ↓') : a.enlace ? '→' : pre ? (mismoDia ? 'Abre hoy · ' : `Abre el ${ab.getDate()} dic · `) + hh : 'Próximamente';
+    const ir = desp ? (toque.matches ? 'Toca para ver ↓' : 'Ver ↓') : a0.completo ? 'Aforo completo' : a.enlace ? '→' : pre ? (mismoDia ? 'Abre hoy · ' : `Abre el ${ab.getDate()} dic · `) + hh : 'Próximamente';
     const ext = a.enlace && /^https?:/.test(a.enlace) ? ' target="_blank" rel="noopener"' : '';
     return `<${tag} class="entrada${desp ? ' desp' : a.enlace ? '' : ' pronto'}" style="animation-delay:${1 + n * .12}s"${tag === 'a' ? ` href="${esc(a.enlace)}"${ext}` : ''}${desp ? ` data-n="${n}" tabindex="0" aria-expanded="false"` : ''}>
       <span class="talon"><span>${String(n + 1).padStart(2, '0')}</span></span>
