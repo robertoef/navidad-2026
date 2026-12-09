@@ -422,6 +422,10 @@ const CONFIG = {
   // Carteles del asistente. Se muestran del más reciente al más antiguo.
   // enlace: deja "" si todavía no hay página del evento.
   avisos: [
+    { fecha: "2026-12-09", evento: "Mercadillo Solidario", importante: true,
+      titulo: "¡Reserva libre en el Mercadillo!",
+      texto: "Abrimos las plazas de forma libre: solo o con acompañante, y puedes repetir. Recuerda confirmar el email para activar tu QR.",
+      enlace: "#reservas-mercadillo" },
     { fecha: "2026-12-04", evento: "Solidary Talent",
       titulo: "Cartel completo",
       texto: "Tus compañeros suben al escenario del Mercadillo del 10 al 18 de diciembre. ¡Mira el line-up!",
@@ -434,7 +438,7 @@ const CONFIG = {
       titulo: "Puertas Abiertas: plazas completas",
       texto: "¡Gracias por inscribiros! En los próximos días confirmaremos por correo electrónico quién tiene plaza concedida.",
       enlace: "puertas-abiertas.html#insc" },
-    { fecha: "2026-12-01", evento: "Mercadillo Solidario", importante: true,
+    { fecha: "2026-12-01", evento: "Mercadillo Solidario",
       titulo: "Reserva tu plaza en el Mercadillo",
       texto: "Dos fases: mañana, miércoles 2 a las 11:00, para venir solo el 10 o el 11. El viernes 4 a las 11:00, para venir con acompañante del 14 al 18. Importante: confirma el email que recibirás para activar tu QR.",
       enlace: "#reservas-mercadillo" },
@@ -490,21 +494,19 @@ const CONFIG = {
   // Para probar los botones antes de la hora: añade ?prueba a la dirección (index.html?prueba#reservas-mercadillo).
   reservas: {
     titulo: "Reserva tu plaza en el *Mercadillo*",
-    intro: "Al reservar eliges día y pase. Las plazas son limitadas y las reservas se abren en dos fases. Importante: después de reservar, confirma el email que recibirás. Sin confirmar, tu plaza no queda reservada.",
+    intro: "Abrimos las reservas de forma libre: elige día y pase, solo o con acompañante, y repite las veces que quieras. Importante: después de reservar, confirma el email que recibirás. Sin confirmar, tu plaza no queda reservada.",
     enlace: "https://www.nabegos.com/inditex2026/landing/",
     fases: [
-      { nombre: "Fase 1", tipo: "Individual", dias: "10 y 11 *de diciembre*", quien: "Vienes tú solo. Una reserva por empleado.",
-        abre: "2026-12-02T11:00", abreTxt: "miércoles 2 dic, 11:00 h", hasta: "2026-12-11" },
-      { nombre: "Fase 2", tipo: "Con acompañante", dias: "Del 14 al 18 *de diciembre*", quien: "Vienes con un acompañante mayor de edad. Una reserva por empleado y un solo QR para los dos.",
-        abre: "2026-12-04T11:00", abreTxt: "viernes 4 dic, 11:00 h", hasta: "2026-12-18" }
+      { nombre: "Reserva libre", tipo: "Todos los días", dias: "Del 10 al 18 *de diciembre*", quien: "Solo o con un acompañante mayor de edad. Puedes repetir: haz tantas reservas como quieras.",
+        abre: "2026-12-09T11:30", abreTxt: "miércoles 9 dic", hasta: "2026-12-18" }
     ],
     nota: [
-      "**No pueden venir menores de edad**, ni en la fase individual ni como acompañantes.",
-      "¿Has reservado para el **10 o el 11**? No pasa nada: **también puedes reservar con acompañante** la semana del 14 al 18."
+      "**Puedes repetir** tanto de forma individual como con acompañante, mientras queden plazas.",
+      "**No pueden venir menores de edad**, ni solos ni como acompañantes."
     ],
     // Pasos para reservar (se muestran debajo de las fases)
     pasos: [
-      { t: "Reserva tu día y tu pase", d: "Entra en la web de reservas cuando se abra tu fase y elige el día y el pase que prefieras." },
+      { t: "Reserva tu día y tu pase", d: "Entra en la web de reservas y elige el día y el pase que prefieras, solo o con acompañante." },
       { t: "Confirma el email que te llega", d: "Al reservar recibirás un email. Tienes que confirmarlo para que se active tu código QR. Si no lo confirmas, tu plaza no queda reservada.", destaca: "Sin confirmar no hay plaza" },
       { t: "Guarda tu QR", d: "Una vez confirmado, tu QR queda activo. Es tu entrada al Mercadillo. Si vienes con acompañante, el mismo QR sirve para los dos." }
     ],
@@ -574,7 +576,7 @@ const CONFIG = {
 
   eventos: [
     { nombre: "Lotería de *Navidad*", inicio: "2026-11-06", fin: "2026-11-30", estado: "Nº 39.637 · a la venta", imagen: "", ilustracion: "decimo", ficha: "loteria" },
-    { nombre: "Mercadillo *Solidario*", inicio: "2026-12-10", fin: "2026-12-18", estado: "Reservas abiertas", imagen: "", ilustracion: "percha", enlace: "mercadillo.html" },
+    { nombre: "Mercadillo *Solidario*", inicio: "2026-12-10", fin: "2026-12-18", estado: "Reserva libre", imagen: "", ilustracion: "percha", enlace: "mercadillo.html" },
     { nombre: "Cesta de *Navidad*", inicio: "2026-12-15", fin: "2026-12-30", estado: "Recógela antes del 30", imagen: "", ilustracion: "cesta", ficha: "cesta" },
     { nombre: "Fiesta *infantil*", inicio: "2026-12-20", fin: "", estado: "Aforo completo", imagen: "", ilustracion: "corona", enlace: "fiesta.html" },
     { nombre: "Puertas *Abiertas*", inicio: "2026-12-21", fin: "2026-12-22", estado: "Plazas completas", imagen: "", ilustracion: "almacen", enlace: "puertas-abiertas.html" },
