@@ -117,6 +117,25 @@ button{font:inherit;color:inherit}
 .frase{font-size:clamp(40px,6.4vw,104px)}
 
 /* ---------- Casetas de mercadillo ---------- */
+.km-com{width:min(660px,100%);margin:0 auto clamp(56px,9vh,96px);border:1px solid var(--ink);padding:clamp(22px,3.4vw,34px);background:#fff;position:relative}
+.km-com:empty{display:none}
+.km-k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.km-t{margin-top:12px;font-weight:200;font-size:clamp(32px,5.4vw,48px);line-height:1.02;letter-spacing:-.035em}
+.km-t em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.km-p{margin-top:14px;font-size:15px;line-height:1.6;color:#333}
+.km-p b{font-weight:500;color:var(--ink)}
+.km-datos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 34px;margin-top:22px;padding-top:16px;border-top:1px solid var(--ink)}
+.km-datos dt{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.km-datos dd{margin:4px 0 0;font-size:14px}
+.km-c{margin-top:20px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(22px,2.8vw,28px);line-height:1.15;color:var(--acento)}
+@media (max-width:560px){.km-datos{grid-template-columns:1fr 1fr}}
+.pu-mas{display:inline-block;margin-top:12px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.pu-info{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.pu-info>p{overflow:hidden;min-height:0;font-size:12.5px;line-height:1.5;color:#444}
+.puesto.abierto .pu-info{grid-template-rows:1fr}
+.puesto.abierto .pu-info>p{padding-top:10px}
+.pu-foto{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:10px;border:1px solid var(--ink)}
+button.puesto{background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;width:100%}
 .puestos{width:min(660px,100%);margin:0 auto clamp(64px,11vh,120px);display:grid;grid-template-columns:repeat(2,1fr);gap:48px 40px}
 .puesto{position:relative;display:block;text-decoration:none;color:inherit;opacity:0;animation:llega .9s cubic-bezier(.2,.7,.1,1) forwards;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 @keyframes llega{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -193,6 +212,8 @@ em{font-variant-numeric:lining-nums}
     <h1 class="frase" id="frase"></h1>
   </main>
 
+  <section class="km-com" id="kmCom" aria-label="Información del Mercado km 0"></section>
+
   <section class="puestos" id="puestos" aria-label="Proveedores del Mercado km 0"></section>
 
   <footer class="pie"><a href="index.html">Volver a Navidad 2026</a></footer>
@@ -235,7 +256,7 @@ em{font-variant-numeric:lining-nums}
 
 <script>
 /* =====================================================================
-   CONFIGURACIÓN DEL MERCADILLO SOLIDARIO — todo lo que se cambia está aquí
+   CONFIGURACIÓN DE EL MERCADO KM 0 — todo lo que se cambia está aquí
    ===================================================================== */
 const CONFIG = {
 
@@ -244,13 +265,34 @@ const CONFIG = {
 
   // Proveedores. Rellena cada campo cuando esté confirmado; lo que quede vacío
   // se muestra como "por anunciar". enlace: opcional (web o Instagram del proveedor).
+  // info: texto de "+ info" (se despliega al pulsar la caseta). foto: imagen en la carpeta img (opcional).
   proveedores: [
     // Nombre vacío = se muestra como "Proveedor sorpresa"
-    { nombre: "", producto: "", fecha: "Lunes 21 de diciembre", ubicacion: "Cierzo", enlace: "" },
-    { nombre: "", producto: "", fecha: "Lunes 21 de diciembre", ubicacion: "Cierzo", enlace: "" },
-    { nombre: "", producto: "", fecha: "Martes 22 de diciembre", ubicacion: "Cierzo", enlace: "" },
-    { nombre: "", producto: "", fecha: "Martes 22 de diciembre", ubicacion: "Cierzo", enlace: "" }
+    { nombre: "La Mar de Dulce", producto: "Panettones y galletas navideñas de obrador, cookies y croissants rellenos",
+      fecha: "Lunes 21 de diciembre", ubicacion: "Cierzo", enlace: "", foto: "img/km0-lamardedulce.jpg",
+      info: "Obrador de Rosales del Canal (Zaragoza) que elabora panettones, galletas navideñas, cookies y croissants rellenos de forma artesanal." },
+    { nombre: "Nelthara", producto: "Velas artesanales de cera de soja, ceras aromáticas y colección especial de Navidad",
+      fecha: "Lunes 21 de diciembre", ubicacion: "Cierzo", enlace: "", foto: "img/km0-nelthara.jpg",
+      info: "Elabora velas artesanales de cera de soja y ceras aromáticas, con una colección especial para Navidad." },
+    { nombre: "Gardeniers (ATADES)", producto: "Flores de Pascua",
+      fecha: "Martes 22 de diciembre", ubicacion: "Cierzo", enlace: "", foto: "img/km0-gardeniers.jpg",
+      info: "Proyecto ecosocial impulsado por ATADES que une la producción ecológica con la inclusión sociolaboral de personas con discapacidad intelectual y en riesgo de exclusión." },
+    { nombre: "Chocolates Artesanos Isabel", producto: "Árboles de Navidad rellenos de turrón, turrones ecológicos y figuritas de chocolate",
+      fecha: "Martes 22 de diciembre", ubicacion: "Cierzo", enlace: "", foto: "img/km0-chocolatesisabel.jpg",
+      info: "Obrador de Alcorisa (Teruel) que trabaja con chocolate ecológico y de comercio justo." }
   ],
+
+  // Comunicado (recuadro sobre las casetas). *palabra* = cursiva en rojo.
+  comunicado: {
+    antetitulo: "Lunes 21 y martes 22 de diciembre",
+    titulo: "Esta Navidad, regala *Km0*",
+    textos: [
+      "Cierzo se llena de Navidad con productores de nuestra tierra: dulces de obrador, chocolate ecológico, velas artesanas y flores de Pascua.",
+      "Haz tus regalos sin salir del trabajo: **todo lo que compres va íntegro a los productores.**"
+    ],
+    datos: [["Lugar", "Cierzo"], ["Horario", "10:00 – 16:00 h"], ["Pago", "Tarjeta, efectivo y Bizum"]],
+    cierre: "¡Te esperamos en El Mercado, en Cierzo!"
+  },
 
   asistente: {
     nombre: "Noa",
@@ -260,12 +302,16 @@ const CONFIG = {
     diasNuevo: 3,
     saludo: {
       titulo: "Bienvenido al Mercado km 0",
-      texto: "Los días 21 y 22 de diciembre montamos los puestos. Quién viene… de momento es sorpresa."
+      texto: "El 21 y el 22 de diciembre, en Cierzo, de 10:00 a 16:00. Pulsa cada caseta para conocer al productor."
     }
   },
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
+    { fecha: "2026-12-10", evento: "Mercado km 0", importante: true,
+      titulo: "¡Ya conocemos a los productores!",
+      texto: "La Mar de Dulce, Nelthara, Gardeniers (ATADES) y Chocolates Artesanos Isabel. En Cierzo, de 10:00 a 16:00. Tarjeta, efectivo y Bizum.",
+      enlace: "" },
     { fecha: "2026-10-21", evento: "Mercado km 0",
       titulo: "21 y 22 de diciembre",
       texto: "Cada día vendrán dos proveedores. De momento son sorpresa: muy pronto te contamos quiénes son.",
@@ -298,7 +344,7 @@ const CONFIG = {
   const TOLDO = '<svg class="toldo" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H200 V4 q-12.5 15 -25 0 q-12.5 15 -25 0 q-12.5 15 -25 0 q-12.5 15 -25 0 q-12.5 15 -25 0 q-12.5 15 -25 0 q-12.5 15 -25 0 q-12.5 15 -25 0 Z"/></svg>';
   const caja = $('puestos');
   caja.innerHTML = CONFIG.proveedores.map((p, n) => {
-    const tag = p.enlace ? 'a' : 'div';
+    const tag = p.enlace ? 'a' : p.info ? 'button' : 'div';
     const dato = v => v ? `<dd>${esc(v)}</dd>` : '<dd class="vacio">Por anunciar</dd>';
     return `<${tag} class="puesto" style="animation-delay:${1 + n * .12}s"${p.enlace ? ` href="${esc(p.enlace)}" target="_blank" rel="noopener"` : ''}>
       ${TEJADO}${TOLDO}
@@ -307,11 +353,26 @@ const CONFIG = {
         <span class="pu-nom${p.nombre ? '' : ' vacio'}">${p.nombre ? esc(p.nombre) : 'Proveedor sorpresa'}</span>
         <span class="pu-prod">${p.nombre ? esc(p.producto) : 'Muy pronto lo desvelamos'}</span>
         <dl class="pu-datos"><dt>Fecha</dt>${dato(p.fecha)}<dt>Ubicación</dt>${dato(p.ubicacion)}</dl>
+        ${p.info ? `<span class="pu-info"><p>${p.foto ? `<img class="pu-foto" src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}${esc(p.info)}</p></span><span class="pu-mas">+ info</span>` : ''}
       </div>
       <div class="barra"></div>
       <div class="frontal"></div>
       <div class="patas"><i></i><i></i></div></${tag}>`;
   }).join('');
+  caja.addEventListener('click', e => {
+    const b = e.target.closest('button.puesto'); if (!b) return;
+    const on = b.classList.toggle('abierto');
+    b.setAttribute('aria-expanded', on);
+    b.querySelector('.pu-mas').textContent = on ? '− cerrar' : '+ info';
+  });
+  const K = CONFIG.comunicado;
+  if (K) {
+    const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+    $('kmCom').innerHTML = `<p class="km-k">${esc(K.antetitulo)}</p><h2 class="km-t">${md(K.titulo)}</h2>
+      ${K.textos.map(t => `<p class="km-p">${md(t)}</p>`).join('')}
+      <dl class="km-datos">${K.datos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <p class="km-c">${esc(K.cierre)}</p>`;
+  }
   caja.addEventListener('mouseenter', () => { caja.classList.add('foco'); if (typeof cerrarCartel === 'function') cerrarCartel(); });
   caja.addEventListener('mouseleave', () => caja.classList.remove('foco'));
 
