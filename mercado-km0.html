@@ -135,6 +135,7 @@ button{font:inherit;color:inherit}
 .puesto.abierto .pu-info{grid-template-rows:1fr}
 .puesto.abierto .pu-info>p{padding-top:10px}
 .pu-foto{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:10px;border:1px solid var(--ink)}
+.pu-foto-fija{margin:14px 0 0}
 button.puesto{background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;width:100%}
 .puestos{width:min(660px,100%);margin:0 auto clamp(64px,11vh,120px);display:grid;grid-template-columns:repeat(2,1fr);gap:48px 40px}
 .puesto{position:relative;display:block;text-decoration:none;color:inherit;opacity:0;animation:llega .9s cubic-bezier(.2,.7,.1,1) forwards;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
@@ -353,7 +354,8 @@ const CONFIG = {
         <span class="pu-nom${p.nombre ? '' : ' vacio'}">${p.nombre ? esc(p.nombre) : 'Proveedor sorpresa'}</span>
         <span class="pu-prod">${p.nombre ? esc(p.producto) : 'Muy pronto lo desvelamos'}</span>
         <dl class="pu-datos"><dt>Fecha</dt>${dato(p.fecha)}<dt>Ubicación</dt>${dato(p.ubicacion)}</dl>
-        ${p.info ? `<span class="pu-info"><p>${p.foto ? `<img class="pu-foto" src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}${esc(p.info)}</p></span><span class="pu-mas">+ info</span>` : ''}
+        ${p.foto ? `<img class="pu-foto pu-foto-fija" src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}
+        ${p.info ? `<span class="pu-info"><p>${esc(p.info)}</p></span><span class="pu-mas">+ info</span>` : ''}
       </div>
       <div class="barra"></div>
       <div class="frontal"></div>
