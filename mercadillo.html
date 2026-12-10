@@ -162,6 +162,23 @@ body.bloq{overflow:hidden}
 .ficha.on .ficha-in > *{opacity:1;transform:none}
 .ficha.on .ficha-in > :nth-child(2){transition-delay:.08s}.ficha.on .ficha-in > :nth-child(3){transition-delay:.16s}
 .ficha.on .ficha-in > :nth-child(4){transition-delay:.24s}.ficha.on .ficha-in > :nth-child(n+5){transition-delay:.32s}
+/* Café solidario */
+.cafe{width:min(760px,100%);margin:clamp(24px,4vh,40px) auto clamp(56px,9vh,96px);border:1px solid var(--ink);background:#fff;display:grid;grid-template-columns:1fr;scroll-margin-top:24px}
+.cafe:empty{display:none}
+.cafe.con-foto{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.cf-foto{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:center 40%;display:block;border-right:1px solid var(--ink)}
+.cf-txt{padding:clamp(22px,3.4vw,34px)}
+.cf-k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.cf-t{margin-top:12px;font-weight:200;font-size:clamp(34px,5vw,48px);line-height:1;letter-spacing:-.035em}
+.cf-t em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.cf-p{margin-top:14px;font-size:15px;line-height:1.6;color:#333}
+.cf-p b{font-weight:500;color:var(--ink)}
+.cf-datos{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--ink)}
+.cf-datos div{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:baseline}
+.cf-datos dt{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.cf-datos dd{margin:0;font-size:14px;line-height:1.45}
+.cf-c{margin-top:18px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(20px,2.4vw,24px);color:var(--acento)}
+@media (max-width:640px){.cafe.con-foto{grid-template-columns:1fr}.cf-foto{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--ink)}}
 /* Line-up Solidary Talent */
 .lu-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.1,1);scroll-margin-top:24px;margin-top:calc(-1 * clamp(40px,7vh,90px));transition:grid-template-rows .7s cubic-bezier(.2,.7,.1,1),margin .7s}
 .lu-wrap.on{grid-template-rows:1fr}
@@ -278,6 +295,8 @@ em{font-variant-numeric:lining-nums}
 
   <div class="lu-wrap" id="solidary-talent"><div class="lu-clip"><section class="lu" id="luBox" aria-label="Solidary Talent · line-up"></section></div></div>
 
+  <section class="cafe" id="cafe-solidario" aria-label="Café solidario"></section>
+
   <footer class="pie"><a href="index.html">Volver a Navidad 2026</a></footer>
 </div>
 
@@ -356,6 +375,20 @@ const CONFIG = {
   ],
 
   // Ficha "El Proyecto": a dónde va lo recaudado. *palabra* = cursiva en rojo.
+  // Café solidario (recuadro bajo las perchas). foto: imagen en la carpeta img (opcional).
+  // Enlace directo: mercadillo.html#cafe-solidario
+  cafe: {
+    antetitulo: "Nuevo este año",
+    titulo: "Café *solidario*",
+    foto: "img/cafe-solidario.jpg",
+    textos: [
+      "Al salir del Mercadillo, en la parte de abajo, te espera un café para tomar con tus acompañantes. El café lo dona **Rogar**.",
+      "Junto a la cafetera tienes un TPV para hacer tu donación. **Todo lo que dones va al proyecto del Mercadillo.**"
+    ],
+    datos: [["Dónde", "Parte de abajo del Mercadillo, a la salida"], ["Donación", "La voluntad"], ["Pago", "Tarjeta física o móvil, en el TPV junto a la cafetera"]],
+    cierre: "Gracias, Rogar, por poner el café."
+  },
+
   // Line-up de Solidary Talent: recuadro sobre las perchas. Enlace directo: mercadillo.html#solidary-talent
   // *palabra* = cursiva en rojo. "semana": texto que separa antes de ese día.
   lineup: {
@@ -410,6 +443,10 @@ const CONFIG = {
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
+    { fecha: "2026-12-10", evento: "Café solidario", importante: true,
+      titulo: "Nuevo: Café solidario",
+      texto: "Al salir del Mercadillo, tómate un café con tus acompañantes. Lo dona Rogar y tu donación, la voluntad, va al proyecto.",
+      enlace: "#cafe-solidario" },
     { fecha: "2026-12-09", evento: "Reservas", importante: true,
       titulo: "¡Reserva libre!",
       texto: "Abrimos las plazas de forma libre: solo o con acompañante, y puedes repetir. Recuerda confirmar el email para activar tu QR.",
@@ -527,6 +564,17 @@ const CONFIG = {
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
   /* ---------- Line-up Solidary Talent ---------- */
+  const CF = CONFIG.cafe;
+  if (CF) {
+    const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+    const box = $('cafe-solidario');
+    box.classList.toggle('con-foto', !!CF.foto);
+    box.innerHTML = (CF.foto ? `<img class="cf-foto" src="${esc(CF.foto)}" alt="Café solidario" loading="lazy">` : '') +
+      `<div class="cf-txt"><p class="cf-k">${esc(CF.antetitulo)}</p><h2 class="cf-t">${md(CF.titulo)}</h2>
+      ${CF.textos.map(t => `<p class="cf-p">${md(t)}</p>`).join('')}
+      <dl class="cf-datos">${CF.datos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      ${CF.cierre ? `<p class="cf-c">${esc(CF.cierre)}</p>` : ''}</div>`;
+  }
   const L = CONFIG.lineup;
   if (L) {
     const sem = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
