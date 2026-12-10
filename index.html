@@ -200,6 +200,18 @@ a.ag:hover .ag-tit{text-decoration:underline;text-underline-offset:3px}
 .fase-ojo{margin-top:14px;padding:16px 18px;border-left:3px solid var(--acento);background:#f4f0ea;font-size:14px;line-height:1.55;color:#333}
 .fase-ojo b{font-weight:500;color:var(--ink)}
 .ces-pasos:empty{display:none}
+.cav{margin-top:24px;border:1px solid var(--ink);background:var(--warm);padding:22px 22px 20px}
+.cav-k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.cav-t{margin-top:10px;font-weight:200;font-size:clamp(26px,5vw,34px);line-height:1.08;letter-spacing:-.03em}
+.cav-t em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.cav ol{list-style:none;margin-top:16px;border-top:1px solid var(--ink)}
+.cav li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cav li>span{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;line-height:1;color:var(--acento);font-variant-numeric:lining-nums}
+.cav li b{font-weight:500;color:var(--ink)}
+.cav-pt{font-size:16px;color:var(--ink)}
+.cav-pd{margin-top:3px;font-size:14px;line-height:1.5;color:#444}
+.cav-comp{margin-top:14px;padding:14px 16px;background:#fff;border-left:3px solid var(--acento);font-size:14px;line-height:1.55;color:#333}
+.cav-comp b{font-weight:500;color:var(--ink)}
 .decimo{position:relative;display:grid;grid-template-columns:74px 1fr;margin-top:26px;border:1px solid var(--ink);background:#f7f2e9}
 .decimo::before,.decimo::after{content:"";position:absolute;left:66px;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--ink)}
 .decimo::before{top:-9px;clip-path:inset(50% 0 0 0)}
@@ -422,6 +434,10 @@ const CONFIG = {
   // Carteles del asistente. Se muestran del más reciente al más antiguo.
   // enlace: deja "" si todavía no hay página del evento.
   avisos: [
+    { fecha: "2026-12-10", evento: "Cesta de Navidad", importante: true,
+      titulo: "Empezamos a repartir las cestas",
+      texto: "Desde el viernes 11, turno de las 7:00. Lleva el móvil para escanear tu QR en la PDA de la salida del almacén.",
+      enlace: "#cesta-navidad" },
     { fecha: "2026-12-10", evento: "Mercadillo Solidario",
       titulo: "Nuevo: Café solidario",
       texto: "Al salir del Mercadillo, un café con tus acompañantes. Lo dona Rogar y tu donación va íntegra al proyecto.",
@@ -482,13 +498,13 @@ const CONFIG = {
     { tipo: "evento", titulo: "Abren las reservas del Mercadillo · Fase 1 (10 y 11 dic, individual) · 11:00", inicio: "2026-12-02", enlace: "#reservas-mercadillo" },
     { tipo: "evento", titulo: "Abren las reservas del Mercadillo · Fase 2 (14–18 dic, con acompañante) · 11:00", inicio: "2026-12-04", enlace: "#reservas-mercadillo" },
     { tipo: "evento", titulo: "Mercadillo Solidario", inicio: "2026-12-10", fin: "2026-12-18", enlace: "mercadillo.html" },
-    { tipo: "evento", titulo: "Empieza la entrega de la Cesta de Navidad", inicio: "2026-12-15", enlace: "#cesta-navidad" },
+    { tipo: "evento", titulo: "Empieza el reparto de la Cesta de Navidad · desde el turno de las 7:00", inicio: "2026-12-11", enlace: "#cesta-navidad" },
     { tipo: "evento", titulo: "Fiesta infantil", inicio: "2026-12-20", enlace: "fiesta.html" },
     { tipo: "evento", titulo: "Sorteo de la Lotería de Navidad", inicio: "2026-12-22", enlace: "#loteria-navidad" },
     { tipo: "evento", titulo: "Abren las inscripciones de Puertas Abiertas · 11:00", inicio: "2026-12-03", enlace: "puertas-abiertas.html#insc" },
     { tipo: "evento", titulo: "Jornadas de puertas abiertas", inicio: "2026-12-21", fin: "2026-12-22", enlace: "puertas-abiertas.html" },
     { tipo: "evento", titulo: "El Mercado km 0", inicio: "2026-12-21", fin: "2026-12-22", enlace: "mercado-km0.html" },
-    { tipo: "inscripcion", etiqueta: "Fecha límite", titulo: "Recoger la Cesta de Navidad", inicio: "2026-12-15", fin: "2026-12-30", enlace: "#cesta-navidad" }
+    { tipo: "inscripcion", etiqueta: "Fecha límite", titulo: "Recoger la Cesta de Navidad", inicio: "2026-12-11", fin: "2026-12-30", enlace: "#cesta-navidad" }
   ],
 
   // Eventos aún sin fecha (aparecen bajo el calendario)
@@ -536,10 +552,21 @@ const CONFIG = {
   // Instrucciones de la Cesta de Navidad (se abren al pulsar su tarjeta)
   cesta: {
     titulo: "Tu *Cesta de Navidad*",
+    // Aviso destacado arriba del todo (recuadro). *palabra* = cursiva roja; **texto** = negrita.
+    aviso: {
+      antetitulo: "Empezamos el reparto",
+      titulo: "Viernes 11 de diciembre, *desde el turno de las 7:00*",
+      puntos: [
+        ["Lleva tu móvil", "Lo necesitarás para **escanear tu código QR**."],
+        ["Recoge tu cesta en tu sección", "Las cestas te esperan en tu sección."],
+        ["Escanéala al salir", "En el **pasillo de salida del almacén** habrá una PDA para escanear y verificar que te llevas tu cesta."]
+      ],
+      companero: "¿Recoges la cesta de un compañero? Rellena el documento en la **oficina de los encargados** y **enséñalo a la salida**."
+    },
     pasos: [
-      { t: "Del 15 al 30 de diciembre", d: "Las cestas se entregarán a partir del 15 de diciembre. Este año, para poder reflejar su cotización, tendrás que recogerla como fecha límite el 30 de diciembre.", destaca: "Fecha límite: 30 de diciembre" },
-      { t: "Identifícate en la PDA", d: "Para recogerla, en las PDA que habrá ubicadas en cada sección podrás escanear tu código QR de Inet, pasar tu tarjeta de empleado o introducir tu número de empleado. Las tres opciones son válidas." },
-      { t: "¿La recoge un compañero?", d: "Si tu cesta va a recogerla un compañero o compañera, solo tienes que rellenar este formulario de autorización. Cuando vaya a recogerla, tu compañero firmará un documento en la sección.",
+      { t: "Del 11 al 30 de diciembre", d: "Las cestas se entregan desde el 11 de diciembre. Este año, para poder reflejar su cotización, tendrás que recogerla como fecha límite el 30 de diciembre.", destaca: "Fecha límite: 30 de diciembre" },
+      { t: "Escanea tu QR al salir", d: "Recoge tu cesta en tu sección y, en el pasillo de salida del almacén, escanea tu código QR de Inet con el móvil en la PDA para verificar que te la llevas." },
+      { t: "¿La recoge un compañero?", d: "Si tu cesta va a recogerla un compañero o compañera, rellena este formulario de autorización. Tu compañero tendrá que rellenar además un documento en la oficina de los encargados y enseñarlo a la salida.",
         enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUM1o1UFdLSVNZOEpNNVpWS1hBQUpUT0hPMy4u", boton: "Rellenar autorización" }
     ]
     // destaca: texto resaltado en rojo bajo el paso. enlace + boton: añade un botón que abre ese enlace.
@@ -585,7 +612,7 @@ const CONFIG = {
   eventos: [
     { nombre: "Lotería de *Navidad*", inicio: "2026-11-06", fin: "2026-11-30", estado: "Nº 39.637 · a la venta", imagen: "", ilustracion: "decimo", ficha: "loteria" },
     { nombre: "Mercadillo *Solidario*", inicio: "2026-12-10", fin: "2026-12-18", estado: "Reserva libre", imagen: "", ilustracion: "percha", enlace: "mercadillo.html" },
-    { nombre: "Cesta de *Navidad*", inicio: "2026-12-15", fin: "2026-12-30", estado: "Recógela antes del 30", imagen: "", ilustracion: "cesta", ficha: "cesta" },
+    { nombre: "Cesta de *Navidad*", inicio: "2026-12-11", fin: "2026-12-30", estado: "Reparto desde el 11 dic", imagen: "", ilustracion: "cesta", ficha: "cesta" },
     { nombre: "Fiesta *infantil*", inicio: "2026-12-20", fin: "", estado: "Aforo completo", imagen: "", ilustracion: "corona", enlace: "fiesta.html" },
     { nombre: "Puertas *Abiertas*", inicio: "2026-12-21", fin: "2026-12-22", estado: "Plazas completas", imagen: "", ilustracion: "almacen", enlace: "puertas-abiertas.html" },
     { nombre: "Mercado *km 0*", inicio: "2026-12-21", fin: "2026-12-22", estado: "En Cierzo · 10–16 h", imagen: "", ilustracion: "dulce", enlace: "mercado-km0.html" }
@@ -768,6 +795,12 @@ const CONFIG = {
     $('cesT').innerHTML = esc(C.titulo).replace(/\*(.+?)\*/g, '<em>$1</em>');
     $('cesExtra').innerHTML = C.numero ? `<div class="decimo"><span class="dec-talon"><span>Navidad 2026</span></span>
       <div class="dec-cuerpo"><div class="dec-k">Jugamos con el número</div><div class="dec-num">${esc(C.numero)}</div>${C.pie ? `<div class="dec-pie">${esc(C.pie)}</div>` : ''}</div></div>` : '';
+    if (C.aviso) {
+      const A = C.aviso, md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+      $('cesExtra').innerHTML = `<div class="cav"><p class="cav-k">${esc(A.antetitulo)}</p><h3 class="cav-t">${md(A.titulo)}</h3>
+        <ol>${A.puntos.map(([t, d], k) => `<li><span>${k + 1}</span><div><div class="cav-pt">${esc(t)}</div><div class="cav-pd">${md(d)}</div></div></li>`).join('')}</ol>
+        ${A.companero ? `<p class="cav-comp">${md(A.companero)}</p>` : ''}</div>`;
+    }
     $('cesPasos').innerHTML = C.pasos.map((s, k) => {
       const extra = (s.destaca ? `<div class="ces-dest">${esc(s.destaca)}</div>` : '')
         + (s.enlace ? `<a class="ces-btn" href="${esc(s.enlace)}" target="_blank" rel="noopener">${esc(s.boton || 'Abrir')} →</a>` : '');
