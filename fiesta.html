@@ -117,6 +117,30 @@ button{font:inherit;color:inherit}
 .frase{font-size:clamp(40px,6.4vw,104px)}
 
 /* ---------- Entradas ---------- */
+.tarj{width:min(620px,100%);margin:0 auto clamp(40px,7vh,72px);padding-top:12px;text-align:center}
+.tj-fecha{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,28px)}
+.tj-dia{font-weight:200;font-size:clamp(92px,22vw,150px);line-height:.8;letter-spacing:-.06em}
+.tj-dd{text-align:left;padding-left:clamp(16px,4vw,28px);border-left:1.5px solid var(--ink)}
+.tj-sem{font-weight:600;font-size:clamp(15px,3.6vw,20px);letter-spacing:.24em;text-transform:uppercase}
+.tj-mes{margin-top:6px;font-size:clamp(10px,2.4vw,12px);letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.tj-os{margin-top:8px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(22px,5vw,30px);color:var(--acento)}
+.tj-sep{position:relative;height:1.5px;background:var(--ink);margin:clamp(30px,5vh,44px) 4% clamp(22px,4vh,32px)}
+.tj-sep::before,.tj-sep::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.tj-sep::before{left:-4px}.tj-sep::after{right:-4px}
+.tj-k{font-size:clamp(10px,2.4vw,12px);letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
+.tj-lugar{margin-top:8px;font-weight:200;font-size:clamp(40px,10vw,64px);line-height:1;letter-spacing:-.04em}
+.tj-lugar em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--acento);letter-spacing:-.01em}
+.tj-logos{display:block;width:min(300px,70%);height:auto;margin:clamp(16px,3vh,24px) auto 0}
+.tj-agenda{margin-top:clamp(26px,4.5vh,40px);border:1.5px solid var(--ink);border-radius:14px;padding:6px clamp(16px,3.4vw,26px);text-align:left}
+.tj-fila{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,4vw,28px);align-items:start;padding:clamp(14px,2.4vh,20px) 0}
+.tj-fila+.tj-fila{border-top:1px solid var(--line)}
+.tj-h{display:flex;align-items:center;gap:8px;font-weight:200;font-size:clamp(34px,8vw,48px);line-height:1;letter-spacing:-.03em}
+.tj-h::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px #f2dede;flex:none}
+.tj-t{font-size:clamp(17px,3.8vw,21px);font-weight:400;padding-top:4px}
+.tj-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tj-chips span{font-size:clamp(11px,2.6vw,13px);border:1px solid var(--ink);border-radius:999px;padding:4px 10px 3px;white-space:nowrap}
+.tj-ositos{display:block;width:100%;height:auto;margin-top:clamp(24px,4vh,36px)}
+@media (max-width:440px){.tj-fila{grid-template-columns:1fr;gap:6px}.tj-h{font-size:36px}.tj-t{padding-top:0}}
 .insc{width:min(620px,100%);margin:0 auto clamp(48px,8vh,80px);border:1px solid var(--ink);padding:clamp(20px,3vw,30px);background:#fff;position:relative}
 .insc.on{background:var(--warm)}
 .in-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px}
@@ -274,6 +298,8 @@ em{font-variant-numeric:lining-nums}
     <h1 class="frase" id="frase"></h1>
   </main>
 
+  <section class="tarj" id="tarjeta" aria-label="Fecha, lugar y horario de la fiesta"></section>
+
   <section class="insc" id="insc" aria-labelledby="inscTit"></section>
 
   <nav class="entradas" id="entradas" aria-label="Apartados de la Fiesta infantil"></nav>
@@ -385,6 +411,17 @@ const CONFIG = {
     }
   },
 
+  // Tarjeta de la fiesta (la del vídeo): fecha, lugar y horario. Va arriba del todo.
+  tarjeta: {
+    dia: "20", semana: "Domingo", mes: "Diciembre 2026", lema: "¡Os esperamos!",
+    antelugar: "En los cines de", lugar: "Puerto *Venecia*",
+    logos: "img/fiesta-logos.png", ositos: "img/fiesta-ositos.png",
+    agenda: [
+      { hora: "10:30", titulo: "Comienza la fiesta", extras: ["Barra libre de chucherías", "Zona baby", "Personajes de animación", "Papá Noel", "Photocall"] },
+      { hora: "11:15", titulo: "Proyección de películas", extras: [] }
+    ]
+  },
+
   // Comunicado de inscripciones (recuadro sobre los apartados). Se abre solo a la hora de "abre".
   // Para probarlo antes: fiesta.html?prueba
   inscripcion: {
@@ -433,6 +470,16 @@ const CONFIG = {
   $('kicker').innerHTML = CONFIG.antetitulo.split('|').map(esc).join(' <i></i> ');
 
   /* ---------- Entradas ---------- */
+  const T = CONFIG.tarjeta;
+  if (T) {
+    const it = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+    $('tarjeta').innerHTML = `<div class="tj-fecha"><span class="tj-dia">${esc(T.dia)}</span><div class="tj-dd"><div class="tj-sem">${esc(T.semana)}</div><div class="tj-mes">${esc(T.mes)}</div><div class="tj-os">${esc(T.lema)}</div></div></div>
+      <div class="tj-sep"></div>
+      <p class="tj-k">${esc(T.antelugar)}</p><p class="tj-lugar">${it(T.lugar)}</p>
+      ${T.logos ? `<img class="tj-logos" src="${esc(T.logos)}" alt="Cinesa · Puerto Venecia">` : ''}
+      <div class="tj-agenda">${T.agenda.map(a => `<div class="tj-fila"><span class="tj-h">${esc(a.hora)}</span><div><div class="tj-t">${esc(a.titulo)}</div>${a.extras.length ? `<div class="tj-chips">${a.extras.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></div>`).join('')}</div>
+      ${T.ositos ? `<img class="tj-ositos" src="${esc(T.ositos)}" alt="">` : ''}`;
+  }
   const I = CONFIG.inscripcion;
   if (I) {
     const ab = new Date(I.abre), ahora = new Date();
