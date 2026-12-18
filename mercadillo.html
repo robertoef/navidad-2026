@@ -416,7 +416,7 @@ const CONFIG = {
     titulo: "Lotes *Zara Home*",
     subtitulo: "Números premiados",
     premiados: ["8782", "1581", "2226", "14662", "5300", "14820", "11494", "3304", "63", "7942", "12585", "791", "1399", "12315", "14417", "695", "2440", "7350", "6668", "16021"],
-    nota: "Los 20 lotes son iguales. Si tu número ha salido premiado, pasa a recoger tu lote por las oficinas, en horario de RRHH.",
+    nota: "Si tu número ha salido premiado, pasa a recoger tu lote por las oficinas, en horario de RRHH.",
     cierre: "¡Enhorabuena a los ganadores!"
   },
 
@@ -640,7 +640,7 @@ const CONFIG = {
       const celdas = [...document.querySelectorAll('.lt-c')];
       celdas.forEach(c => c.classList.toggle('si', !!v && c.dataset.n === v));
       const k = LT.premiados.findIndex(n => n === v);
-      $('ltRes').innerHTML = !v ? '' : k >= 0 ? `<b>¡Premiado! Te ha tocado un lote Zara Home.</b> Pásate a recogerlo por las oficinas, en horario de RRHH.` : (v.length >= 2 ? 'Este número no ha salido premiado. ¡Gracias por participar!' : '');
+      $('ltRes').innerHTML = !v ? '' : k >= 0 ? `<b>¡Premiado! Te ha tocado el lote ${k + 1}.</b> Pásate a recogerlo por las oficinas, en horario de RRHH.` : (v.length >= 2 ? 'Este número no ha salido premiado. ¡Gracias por participar!' : '');
     });
   }
 
