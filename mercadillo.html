@@ -162,6 +162,24 @@ body.bloq{overflow:hidden}
 .ficha.on .ficha-in > *{opacity:1;transform:none}
 .ficha.on .ficha-in > :nth-child(2){transition-delay:.08s}.ficha.on .ficha-in > :nth-child(3){transition-delay:.16s}
 .ficha.on .ficha-in > :nth-child(4){transition-delay:.24s}.ficha.on .ficha-in > :nth-child(n+5){transition-delay:.32s}
+/* Lotes Zara Home */
+.lt-sub{margin-top:clamp(20px,3vh,28px);padding-bottom:12px;border-bottom:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lt-sub b{font-weight:300;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em}
+.lt-sub span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.lt-busca{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.lt-busca label{font-size:13px;color:#444}
+.lt-busca input{font:inherit;font-size:18px;width:150px;padding:8px 12px;border:1px solid var(--ink);background:#fff;letter-spacing:.06em;border-radius:0;-webkit-appearance:none}
+.lt-res{flex-basis:100%;font-size:14px;min-height:1.4em;color:#444}
+.lt-res b{color:var(--acento);font-weight:500}
+.lt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.lt-c{border:1px solid var(--line);padding:12px 12px 10px;transition:background .3s,border-color .3s}
+.lt-c span{display:block;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.lt-c b{display:block;margin-top:4px;font-weight:300;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lt-c.si{background:var(--acento);border-color:var(--acento)}
+.lt-c.si span,.lt-c.si b{color:#fff}
+.lt-nota{margin-top:18px;font-size:14px;line-height:1.55;color:#333}
+.lt-cierre{margin-top:18px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(22px,2.6vw,26px);color:var(--acento)}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lt-sub span{display:none}}
 /* Café solidario */
 .cafe{width:min(760px,100%);margin:clamp(24px,4vh,40px) auto clamp(56px,9vh,96px);border:1px solid var(--ink);background:#fff;display:grid;grid-template-columns:1fr;scroll-margin-top:24px}
 .cafe:empty{display:none}
@@ -295,6 +313,7 @@ em{font-variant-numeric:lining-nums}
   <nav class="burra" id="burra" aria-label="Apartados del Mercadillo Solidario"></nav>
 
   <div class="lu-wrap" id="solidary-talent"><div class="lu-clip"><section class="lu" id="luBox" aria-label="Solidary Talent · line-up"></section></div></div>
+  <div class="lu-wrap" id="lotes-zara-home"><div class="lu-clip"><section class="lu" id="lotBox" aria-label="Lotes Zara Home · números premiados"></section></div></div>
 
   <section class="cafe" id="cafe-solidario" aria-label="Café solidario"></section>
 
@@ -361,17 +380,17 @@ const CONFIG = {
   // cartel: si lo tiene, al pulsar se abre el cartel a pantalla completa; pulsar el cartel abre "enlace".
   // id: permite enlazar directamente al cartel (ej. mercadillo.html#solidary-talent).
   // ficha: "proyecto" → al pulsar se abre la ficha del proyecto solidario (ver "proyecto").
-  // despliega: true → al pulsar la percha se despliega debajo su contenido (Solidary Talent: ver "lineup").
+  // despliega: "texto" → al pulsar la percha se despliega debajo su contenido (Solidary Talent: "lineup"; Lotes Zara Home: "lotes").
   // hasta: "AAAA-MM-DD" → muestra "Hasta el …" y, pasada esa fecha, el apartado se cierra solo ("Plazo cerrado").
   // abre: "AAAA-MM-DDTHH:MM" → hasta esa hora muestra "Abre el …" y no se puede pulsar. Se activa solo.
   //   Para probarlo antes: abre la página con ?prueba al final (mercadillo.html?prueba).
   //   siempre: true → el enlace funciona también antes de esa hora (solo cambia el texto: "Abre el…" / "Reservas abiertas").
   apartados: [
     { nombre: "Hazte voluntario",       hasta: "2026-11-15", enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RUMDVaOUY4VlVQRDRET0o4Njc0SUdURFlJQy4u" },
-    { nombre: "Solidary Talent",        enlace: "#solidary-talent", despliega: true },
+    { nombre: "Solidary Talent",        enlace: "#solidary-talent", despliega: "Ver line-up" },
     { nombre: "Percha Zero",            enlace: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tr3oyHyO1UG8QTf_88M7dSTbe2V-I75FnEnP5v6Sp9RURFJSTjFOSlZIODk4WjQ4STVBODdPNUU0Si4u" },
     { nombre: "Reservas Mercadillo",    abre: "2026-12-02T11:00", siempre: true, enlace: "index.html#reservas-mercadillo" },
-    { nombre: "Lotes Zara Home",        enlace: "" },
+    { nombre: "Lotes Zara Home",        enlace: "#lotes-zara-home", despliega: "Ver ganadores" },
     { nombre: "El Proyecto",            id: "el-proyecto", ficha: "proyecto" }
   ],
 
@@ -388,6 +407,17 @@ const CONFIG = {
     ],
     datos: [["Dónde", "Parte de abajo del Mercadillo, a la salida"], ["Donación", "La voluntad"], ["Pago", "Tarjeta física o móvil, en el TPV junto a la cafetera"]],
     cierre: "Gracias, Rogar, por poner el café."
+  },
+
+  // Sorteo de los Lotes Zara Home: número premiado de cada lote, en orden (lote 1, lote 2…).
+  // Enlace directo: mercadillo.html#lotes-zara-home
+  lotes: {
+    antetitulo: "Mercadillo Solidario · Sorteo",
+    titulo: "Lotes *Zara Home*",
+    subtitulo: "Números premiados",
+    premiados: ["8782", "1581", "2226", "14662", "5300", "14820", "11494", "3304", "63", "7942", "12585", "791", "1399", "12315", "14417", "695", "2440", "7350", "6668", "16021"],
+    nota: "Los 20 lotes son iguales. Si tu número ha salido premiado, pasa a recoger tu lote por las oficinas, en horario de RRHH.",
+    cierre: "¡Enhorabuena a los ganadores!"
   },
 
   // Line-up de Solidary Talent: recuadro sobre las perchas. Enlace directo: mercadillo.html#solidary-talent
@@ -444,6 +474,10 @@ const CONFIG = {
 
   // Mensajes de Noa en esta página. importante: true → etiqueta "Importante" en rojo.
   avisos: [
+    { fecha: "2026-12-18", evento: "Lotes Zara Home", importante: true,
+      titulo: "¡Ya tenemos ganadores!",
+      texto: "Consulta los números premiados del sorteo de los Lotes Zara Home. Si te ha tocado, recógelo en las oficinas en horario de RRHH.",
+      enlace: "#lotes-zara-home" },
     { fecha: "2026-12-10", evento: "Café solidario", importante: true,
       titulo: "Nuevo: Café solidario",
       texto: "Al salir del Mercadillo, tómate un café con tus acompañantes. Lo dona Rogar y tu donación, la voluntad, va al proyecto.",
@@ -501,7 +535,7 @@ const CONFIG = {
     const a = (cerrado || antes) ? { ...a0, enlace: '', cartel: '', ficha: '' } : a0;
     const dia = a0.hasta ? corto(parse(a0.hasta)) : '';
     const ab = a0.abre ? new Date(a0.abre) : null;
-    const ir = a0.despliega ? `<span class="et-desp">Ver line-up ↓</span>` : pre ? `<b class="et-plazo">Abre el ${esc(corto(ab))} · ${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}</b>` : cerrado ? 'Plazo cerrado' : (a0.abre && a0.siempre) ? '<b class="et-plazo">Reservas abiertas</b>' : (a.enlace || a.cartel || a.ficha) ? (a0.hasta ? `<b class="et-plazo">Hasta el ${esc(dia)}</b>` : '→') : 'Próximamente';
+    const ir = a0.despliega ? `<span class="et-desp" data-txt="${esc(a0.despliega)}">${esc(a0.despliega)} ↓</span>` : pre ? `<b class="et-plazo">Abre el ${esc(corto(ab))} · ${String(ab.getHours()).padStart(2,'0')}:${String(ab.getMinutes()).padStart(2,'0')}</b>` : cerrado ? 'Plazo cerrado' : (a0.abre && a0.siempre) ? '<b class="et-plazo">Reservas abiertas</b>' : (a.enlace || a.cartel || a.ficha) ? (a0.hasta ? `<b class="et-plazo">Hasta el ${esc(dia)}</b>` : '→') : 'Próximamente';
     const tag = a.enlace || a.cartel || a.ficha ? 'a' : 'div';
     const attrs = a.ficha ? ` href="#${esc(a.id || 'ficha-' + n)}" data-ficha="${n}"`
       : a.cartel ? ` href="#${esc(a.id || 'cartel-' + n)}" data-cartel="${n}"`
@@ -592,17 +626,43 @@ const CONFIG = {
       }).join('')}</div>
       ${L.ademas ? `<div class="lu-mas"><p class="t">${enfasis(L.ademas.titulo)}</p>${L.ademas.actos.map(([n, r]) => `<div class="a"><b>${esc(n)}</b><em>${esc(r)}</em></div>`).join('')}</div>` : ''}`;
   }
-  const luW = $('solidary-talent');
-  function desplegarLU(abrir) {
-    luW.classList.toggle('on', abrir);
-    document.querySelectorAll('a[href="#solidary-talent"] .et-desp').forEach(x => x.textContent = abrir ? 'Cerrar ↑' : 'Ver line-up ↓');
-    if (abrir) setTimeout(() => luW.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250);
+  /* ---------- Lotes Zara Home ---------- */
+  const LT = CONFIG.lotes;
+  if (LT) {
+    const md = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+    $('lotBox').innerHTML = `<p class="lu-k">${esc(LT.antetitulo)}</p><h2 class="lu-tit" style="font-size:clamp(46px,8vw,86px)">${md(LT.titulo)}</h2>
+      <div class="lt-sub"><b>${esc(LT.subtitulo)}</b><span>${LT.premiados.length} lotes</span></div>
+      <div class="lt-busca"><label for="ltIn">¿Tienes número? Compruébalo:</label><input id="ltIn" inputmode="numeric" autocomplete="off" placeholder="Tu número"><p class="lt-res" id="ltRes" aria-live="polite"></p></div>
+      <div class="lt-grid">${LT.premiados.map((n, k) => `<div class="lt-c" data-n="${esc(n)}"><span>Lote ${String(k + 1).padStart(2, '0')}</span><b>${esc(n)}</b></div>`).join('')}</div>
+      ${LT.nota ? `<p class="lt-nota">${esc(LT.nota)}</p>` : ''}${LT.cierre ? `<p class="lt-cierre">${esc(LT.cierre)}</p>` : ''}`;
+    $('ltIn').addEventListener('input', e => {
+      const v = e.target.value.replace(/\D/g, '').replace(/^0+/, '');
+      const celdas = [...document.querySelectorAll('.lt-c')];
+      celdas.forEach(c => c.classList.toggle('si', !!v && c.dataset.n === v));
+      const k = LT.premiados.findIndex(n => n === v);
+      $('ltRes').innerHTML = !v ? '' : k >= 0 ? `<b>¡Premiado! Te ha tocado un lote Zara Home.</b> Pásate a recogerlo por las oficinas, en horario de RRHH.` : (v.length >= 2 ? 'Este número no ha salido premiado. ¡Gracias por participar!' : '');
+    });
   }
-  if (L && location.hash === '#solidary-talent') setTimeout(() => desplegarLU(true), 500);
-  addEventListener('hashchange', () => { if (location.hash === '#solidary-talent') desplegarLU(true); });
+
+  /* ---------- Perchas que despliegan su contenido debajo ---------- */
+  function desplegar(id, abrir) {
+    const w = $(id); if (!w) return;
+    document.querySelectorAll('.lu-wrap').forEach(x => { if (x !== w && abrir) x.classList.remove('on'); });
+    w.classList.toggle('on', abrir);
+    document.querySelectorAll('a.ropa .et-desp').forEach(x => {
+      const mio = x.closest('a').getAttribute('href') === '#' + id;
+      x.textContent = (mio && abrir) ? 'Cerrar ↑' : x.dataset.txt + ' ↓';
+    });
+    if (abrir) setTimeout(() => w.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250);
+  }
+  const hashDesp = () => { const id = location.hash.slice(1); if (id && $(id) && $(id).classList.contains('lu-wrap')) desplegar(id, true); };
+  setTimeout(hashDesp, 500);
+  addEventListener('hashchange', hashDesp);
   burra.addEventListener('click', e => {
-    const r = e.target.closest('a[href="#solidary-talent"]'); if (!r) return;
-    e.preventDefault(); desplegarLU(!luW.classList.contains('on'));
+    const r = e.target.closest('a.ropa .et-desp') ? e.target.closest('a.ropa') : e.target.closest('a.ropa');
+    if (!r || !r.querySelector('.et-desp')) return;
+    const id = r.getAttribute('href').slice(1);
+    e.preventDefault(); desplegar(id, !$(id).classList.contains('on'));
   });
 
   burra.addEventListener('click', e => {
